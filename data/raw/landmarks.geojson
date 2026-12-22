@@ -1,0 +1,660 @@
+{
+  "type": "FeatureCollection",
+  "generator": "overpass-turbo",
+  "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL.",
+  "timestamp": "2026-12-22T19:43:34Z",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "way/24968681",
+      "properties": {
+        "@id": "way/24968681",
+        "name": "Lily Lake",
+        "natural": "water",
+        "water": "lake",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8179494,
+          -1.242595
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/25704646",
+      "properties": {
+        "@id": "way/25704646",
+        "natural": "water",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8378627,
+          -1.2257617
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/113032110",
+      "properties": {
+        "@id": "way/113032110",
+        "golf": "lateral_water_hazard",
+        "natural": "water",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8498638,
+          -1.2513467
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/113032116",
+      "properties": {
+        "@id": "way/113032116",
+        "golf": "lateral_water_hazard",
+        "natural": "water",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8474133,
+          -1.2532967
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/196510838",
+      "properties": {
+        "@id": "way/196510838",
+        "highway": "path",
+        "lit": "yes",
+        "name": "Lake Trail",
+        "surface": "dirt",
+        "width": "2.5",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8176005,
+          -1.2432223
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/196510851",
+      "properties": {
+        "@id": "way/196510851",
+        "highway": "path",
+        "name": "Lake Trail",
+        "surface": "dirt",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8209928,
+          -1.2443819
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/524757983",
+      "properties": {
+        "@id": "way/524757983",
+        "golf": "lateral_water_hazard",
+        "natural": "water",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8492872,
+          -1.2534894
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/524757984",
+      "properties": {
+        "@id": "way/524757984",
+        "golf": "lateral_water_hazard",
+        "natural": "water",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8489014,
+          -1.2539724
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/524758023",
+      "properties": {
+        "@id": "way/524758023",
+        "golf": "lateral_water_hazard",
+        "natural": "water",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8473996,
+          -1.2522204
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/553595925",
+      "properties": {
+        "@id": "way/553595925",
+        "leisure": "garden",
+        "name": "Tayiana Gardens",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8541069,
+          -1.2224728
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/582828542",
+      "properties": {
+        "@id": "node/582828542",
+        "natural": "water",
+        "water": "reservoir"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8177905,
+          -1.2364341
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1039136404",
+      "properties": {
+        "@id": "way/1039136404",
+        "natural": "water",
+        "water": "pond",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8463589,
+          -1.2258262
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1136914477",
+      "properties": {
+        "@id": "way/1136914477",
+        "natural": "water",
+        "water": "pond",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8196983,
+          -1.2318583
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1161647081",
+      "properties": {
+        "@id": "way/1161647081",
+        "leisure": "park",
+        "name": "Amani Picnic Site, Playground and Park",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8182158,
+          -1.2425743
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1308265232",
+      "properties": {
+        "@id": "way/1308265232",
+        "leisure": "swimming_pool",
+        "natural": "water",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.839471,
+          -1.2533252
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1430292296",
+      "properties": {
+        "@id": "way/1430292296",
+        "leisure": "garden",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8159895,
+          -1.2347177
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1442305262",
+      "properties": {
+        "@id": "way/1442305262",
+        "leisure": "garden",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8325852,
+          -1.2515451
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1442305267",
+      "properties": {
+        "@id": "way/1442305267",
+        "leisure": "garden",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8317947,
+          -1.2524791
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1442305270",
+      "properties": {
+        "@id": "way/1442305270",
+        "leisure": "garden",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8292376,
+          -1.2531534
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1442305277",
+      "properties": {
+        "@id": "way/1442305277",
+        "leisure": "garden",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8281032,
+          -1.2527228
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1442305299",
+      "properties": {
+        "@id": "way/1442305299",
+        "leisure": "garden",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.823283,
+          -1.2503571
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1442306172",
+      "properties": {
+        "@id": "way/1442306172",
+        "leisure": "garden",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8390502,
+          -1.2522444
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1442600128",
+      "properties": {
+        "@id": "way/1442600128",
+        "landuse": "grass",
+        "leisure": "garden",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.833059,
+          -1.2529085
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1443672665",
+      "properties": {
+        "@id": "way/1443672665",
+        "landuse": "residential",
+        "leisure": "garden",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8341285,
+          -1.2253595
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1443672675",
+      "properties": {
+        "@id": "way/1443672675",
+        "landuse": "residential",
+        "leisure": "garden",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8336023,
+          -1.2278574
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1443672677",
+      "properties": {
+        "@id": "way/1443672677",
+        "landuse": "residential",
+        "leisure": "garden",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8340784,
+          -1.2268949
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1443673378",
+      "properties": {
+        "@id": "way/1443673378",
+        "leisure": "garden",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8309439,
+          -1.2506908
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1443673644",
+      "properties": {
+        "@id": "way/1443673644",
+        "landuse": "grass",
+        "leisure": "garden",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8354406,
+          -1.2524005
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1444133721",
+      "properties": {
+        "@id": "way/1444133721",
+        "leisure": "garden",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8273475,
+          -1.2527457
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1444133722",
+      "properties": {
+        "@id": "way/1444133722",
+        "leisure": "garden",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8267546,
+          -1.2526739
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1444133723",
+      "properties": {
+        "@id": "way/1444133723",
+        "leisure": "garden",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8257159,
+          -1.2526967
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1472154880",
+      "properties": {
+        "@id": "way/1472154880",
+        "leisure": "garden",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.828052,
+          -1.2507347
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1472668031",
+      "properties": {
+        "@id": "way/1472668031",
+        "leisure": "garden",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.82037,
+          -1.2491931
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1479611668",
+      "properties": {
+        "@id": "way/1479611668",
+        "leisure": "garden",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8328683,
+          -1.2546091
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1479620200",
+      "properties": {
+        "@id": "way/1479620200",
+        "leisure": "garden",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.836799,
+          -1.251253
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1481723986",
+      "properties": {
+        "@id": "way/1481723986",
+        "leisure": "garden",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8420696,
+          -1.2547183
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5343403742",
+      "properties": {
+        "@id": "node/5343403742",
+        "leisure": "garden",
+        "name": "Zuri Events"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8512033,
+          -1.2256927
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6224913781",
+      "properties": {
+        "@id": "node/6224913781",
+        "addr:city": "Nairobi",
+        "addr:street": "Thika Road",
+        "name": "Amani Conference Centre",
+        "tourism": "hotel"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8581246,
+          -1.2517683
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/9521286817",
+      "properties": {
+        "@id": "node/9521286817",
+        "historic": "memorial",
+        "inscription": "In memory of the fallen Loved Ones at Westgate Shopping Centre 21st September 2013",
+        "material": "stone",
+        "name": "Amani Garden",
+        "survey:date": "2022-02-20"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8195435,
+          -1.2423723
+        ]
+      }
+    }
+  ]
+}

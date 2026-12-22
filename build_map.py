@@ -108,6 +108,9 @@ def add_poi_layer(gdf, layer_name, color, icon_name):
     fg = folium.FeatureGroup(name=layer_name, show=True)
     for _, row in gdf.iterrows():
         html = make_popup_html(row, poi_fields, "Unconfirmed OSM feature")
+        lat, lon = row.geometry.y, row.geometry.x
+        nav_url = f"https://www.google.com/maps/dir/?api=1&destination={lat:.6f},{lon:.6f}&travelmode=walking"
+        html += f'<br><br><a href="{nav_url}" target="_blank" style="display:inline-block;padding:5px 10px;background:#1b5e20;color:#fff;text-decoration:none;border-radius:4px;font-weight:bold;">Walk here</a>' 
         folium.Marker(
             location=[row.geometry.y, row.geometry.x],
             icon=folium.Icon(color=color, icon=icon_name, prefix="fa"),
@@ -126,7 +129,10 @@ for gdf, cat in [(gates, "Gate"), (attractions, "Attraction"), (facilities, "Fac
     if not gdf.empty and "name" in gdf.columns:
         named = gdf[gdf["name"].notna() & (gdf["name"].astype(str).str.strip() != "")].copy()
         named["category"] = cat
-        searchable_parts.append(named[["name", "category", "geometry"]])
+        named["nav_link"] = named.geometry.apply(
+            lambda pt: f'<a href="https://www.google.com/maps/dir/?api=1&destination={pt.y:.6f},{pt.x:.6f}&travelmode=walking" target="_blank" style="display:inline-block;margin-top:4px;padding:4px 9px;background:#1b5e20;color:#fff;text-decoration:none;border-radius:4px;font-weight:bold;">Walk here</a>'
+        )
+        searchable_parts.append(named[["name", "category", "nav_link", "geometry"]])
 
 if searchable_parts:
     searchable = gpd.GeoDataFrame(pd.concat(searchable_parts, ignore_index=True), crs="EPSG:4326")
@@ -136,7 +142,10 @@ if searchable_parts:
         show=True,
         control=False,
         marker=folium.CircleMarker(radius=0, opacity=0, fill_opacity=0),
-        popup=folium.GeoJsonPopup(fields=["name", "category"], aliases=["Name:", "Type:"]),
+        popup=folium.GeoJsonPopup(
+            fields=["name", "category", "nav_link"],
+            aliases=["Name:", "Type:", "Directions:"],
+        ),
     ).add_to(m)
     Search(
         layer=search_layer,

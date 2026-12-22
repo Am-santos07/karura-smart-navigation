@@ -1,5 +1,11 @@
 ﻿# Karura Smart Navigation
 
+**[Open the Live Interactive Map](https://am-santos07.github.io/karura-smart-navigation/)**
+
+An independent, interactive web map to help visitors to Karura Forest see where they are, find places (including Lily Lake, Amani Garden, Mau-Mau Caves, gates, and facilities), and follow trails—opened directly in Chrome from a link, with nothing to install.
+
+# Karura Smart Navigation
+
 An independent, interactive web map to help visitors to Karura Forest see where they are, find places, and follow trails—opened directly in Chrome from a link, with nothing to install.
 
 ## Tech Stack
@@ -20,3 +26,4 @@ pip install osmnx geopandas folium shapely
 - This is an independent project and is not affiliated with or endorsed by Friends of Karura Forest (FKF) or Kenya Forest Service (KFS).
 - Live location runs strictly in the visitor's browser and is not collected or stored.
 - GPS accuracy can be weak under tree cover. This map does not replace rangers or emergency help.
+

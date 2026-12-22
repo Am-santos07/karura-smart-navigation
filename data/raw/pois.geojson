@@ -1,0 +1,4045 @@
+{
+  "type": "FeatureCollection",
+  "generator": "overpass-turbo",
+  "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL.",
+  "timestamp": "2026-12-22T19:08:08Z",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "way/26989817",
+      "properties": {
+        "@id": "way/26989817",
+        "access": "private",
+        "amenity": "parking",
+        "fee": "no",
+        "parking": "surface",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8189614,
+          -1.2336945
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/26989835",
+      "properties": {
+        "@id": "way/26989835",
+        "access": "private",
+        "amenity": "parking",
+        "capacity": "40",
+        "capacity:disabled": "12",
+        "fee": "no",
+        "operator": "UNON",
+        "operator:type": "ngo",
+        "parking": "yes",
+        "surface": "paved",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8142874,
+          -1.2337605
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/26989862",
+      "properties": {
+        "@id": "way/26989862",
+        "amenity": "parking",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8131773,
+          -1.2335858
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/27089926",
+      "properties": {
+        "@id": "way/27089926",
+        "amenity": "parking",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8146766,
+          -1.2325256
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/45441412",
+      "properties": {
+        "@id": "way/45441412",
+        "amenity": "parking",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8135226,
+          -1.2329986
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/45529569",
+      "properties": {
+        "@id": "way/45529569",
+        "amenity": "parking",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8132495,
+          -1.2310058
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/151516294",
+      "properties": {
+        "@id": "node/151516294",
+        "addr:city": "Nairobi",
+        "addr:street": "Limuru Road",
+        "amenity": "restaurant",
+        "name": "La Dolce Vita"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8203553,
+          -1.2497399
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/196518254",
+      "properties": {
+        "@id": "way/196518254",
+        "access": "customers",
+        "amenity": "parking",
+        "fee": "yes",
+        "parking": "surface",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.81707,
+          -1.2470716
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/259888359",
+      "properties": {
+        "@id": "way/259888359",
+        "access": "private",
+        "amenity": "parking",
+        "capacity": "20",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8159003,
+          -1.2380389
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/281376832",
+      "properties": {
+        "@id": "node/281376832",
+        "barrier": "gate"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8561539,
+          -1.2481267
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/295832956",
+      "properties": {
+        "@id": "node/295832956",
+        "amenity": "cafe",
+        "name": "Main Cafeteria"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8148868,
+          -1.2329811
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/313843652",
+      "properties": {
+        "@id": "way/313843652",
+        "addr:street": "off Thika Road",
+        "building": "yes",
+        "building:levels": "3",
+        "name": "KISM Mens Hostel",
+        "tourism": "hostel",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8561775,
+          -1.2496989
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/428765622",
+      "properties": {
+        "@id": "way/428765622",
+        "amenity": "parking",
+        "name": "Eastern Car Park",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8194531,
+          -1.2324975
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/487923440",
+      "properties": {
+        "@id": "way/487923440",
+        "access": "customers",
+        "amenity": "parking",
+        "fee": "yes",
+        "parking": "surface",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8207896,
+          -1.2427526
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/554220734",
+      "properties": {
+        "@id": "way/554220734",
+        "addr:city": "Nairobi",
+        "addr:street": "Kiambu Road",
+        "amenity": "restaurant",
+        "building": "yes",
+        "name": "Club Sidai Oleng'",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8425084,
+          -1.2309372
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/554659748",
+      "properties": {
+        "@id": "way/554659748",
+        "addr:city": "Nairobi",
+        "addr:street": "Camellia Close",
+        "building": "yes",
+        "name": "Camellia Guest House Nairobi",
+        "tourism": "guest_house",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8146573,
+          -1.2244462
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/554659749",
+      "properties": {
+        "@id": "way/554659749",
+        "addr:housenumber": "Daisy Dr, Nairobi",
+        "amenity": "restaurant",
+        "building": "yes",
+        "name": "Smothers Garden",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8149361,
+          -1.2250193
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/554659750",
+      "properties": {
+        "@id": "way/554659750",
+        "addr:city": "Nairobi",
+        "addr:housenumber": "Daisy Dr, Nairobi",
+        "addr:street": "Daisy Drive",
+        "building": "yes",
+        "name": "Villa Leone Guest House",
+        "tourism": "guest_house",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8149785,
+          -1.2255684
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/554686218",
+      "properties": {
+        "@id": "way/554686218",
+        "addr:city": "Nairobi",
+        "addr:street": "Kiambu Road",
+        "amenity": "restaurant",
+        "layer": "1",
+        "name": "Ridgeviews Leisure Garden (Ridgeways)",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8377397,
+          -1.2226383
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/555599411",
+      "properties": {
+        "@id": "way/555599411",
+        "addr:city": "Nairobi",
+        "addr:housenumber": "Ridgeways Rd, Nairobi",
+        "addr:street": "Ridgeways Road",
+        "building": "yes",
+        "name": "Heart Lodge",
+        "tourism": "guest_house",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8410389,
+          -1.2249463
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/555599818",
+      "properties": {
+        "@id": "way/555599818",
+        "addr:housenumber": "Kiambu Rd, Nairobi City",
+        "amenity": "parking",
+        "name": "Ridgeways Mall Parking Lot",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.839726,
+          -1.2253991
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/577925881",
+      "properties": {
+        "@id": "node/577925881",
+        "access": "private",
+        "barrier": "gate"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8135327,
+          -1.2298924
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/579626828",
+      "properties": {
+        "@id": "node/579626828",
+        "barrier": "gate"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8133104,
+          -1.2308679
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/579628498",
+      "properties": {
+        "@id": "node/579628498",
+        "access": "permit",
+        "barrier": "gate"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8133183,
+          -1.2304048
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/579634208",
+      "properties": {
+        "@id": "node/579634208",
+        "amenity": "parking"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8137131,
+          -1.231876
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/579634309",
+      "properties": {
+        "@id": "node/579634309",
+        "amenity": "parking"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8140886,
+          -1.231447
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/579635497",
+      "properties": {
+        "@id": "node/579635497",
+        "amenity": "parking"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8146357,
+          -1.2315006
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/580573024",
+      "properties": {
+        "@id": "node/580573024",
+        "amenity": "cafe",
+        "name": "Old Cafeteria"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8132256,
+          -1.2324257
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/582828521",
+      "properties": {
+        "@id": "node/582828521",
+        "barrier": "gate"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8136682,
+          -1.2352743
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/582828536",
+      "properties": {
+        "@id": "node/582828536",
+        "tourism": "picnic_site"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.816201,
+          -1.2362705
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/582828538",
+      "properties": {
+        "@id": "node/582828538",
+        "amenity": "toilets"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8175095,
+          -1.2367019
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/597647652",
+      "properties": {
+        "@id": "node/597647652",
+        "access": "customers",
+        "amenity": "parking"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8202579,
+          -1.25013
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/661357410",
+      "properties": {
+        "@id": "way/661357410",
+        "access": "yes",
+        "addr:city": "Nairobi",
+        "addr:street": "Kiambu Road",
+        "amenity": "parking",
+        "fee": "no",
+        "name": "Naivas Food Market Car Park",
+        "supervised": "yes",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.838674,
+          -1.2256614
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/661357411",
+      "properties": {
+        "@id": "way/661357411",
+        "addr:city": "Nairobi",
+        "addr:street": "Kiambu Road",
+        "amenity": "parking",
+        "name": "Naivas Food Market Car Park",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8380582,
+          -1.2264841
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/692748278",
+      "properties": {
+        "@id": "way/692748278",
+        "amenity": "parking",
+        "fee": "yes",
+        "operator": "KFS",
+        "parking": "surface",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8182632,
+          -1.240564
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/703562850",
+      "properties": {
+        "@id": "node/703562850",
+        "name": "La Mada",
+        "tourism": "hotel"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8593253,
+          -1.2446706
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/745351633",
+      "properties": {
+        "@id": "node/745351633",
+        "information": "guidepost",
+        "name": "23a",
+        "tourism": "information"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.843899,
+          -1.242724
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/747730028",
+      "properties": {
+        "@id": "node/747730028",
+        "information": "guidepost",
+        "name": "25",
+        "tourism": "information"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.828673,
+          -1.236668
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/747730037",
+      "properties": {
+        "@id": "node/747730037",
+        "information": "route_marker",
+        "material": "wood",
+        "name": "Marker 9",
+        "ref": "9",
+        "survey:date": "2022-02-20",
+        "tourism": "information"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8265597,
+          -1.2421472
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/747730050",
+      "properties": {
+        "@id": "node/747730050",
+        "information": "guidepost",
+        "name": "22",
+        "tourism": "information"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8417263,
+          -1.242441
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/747730073",
+      "properties": {
+        "@id": "node/747730073",
+        "information": "guidepost",
+        "name": "13",
+        "tourism": "information"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8398535,
+          -1.2508209
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/747730080",
+      "properties": {
+        "@id": "node/747730080",
+        "information": "guidepost",
+        "name": "12",
+        "tourism": "information"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.819383,
+          -1.238357
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/747730084",
+      "properties": {
+        "@id": "node/747730084",
+        "information": "guidepost",
+        "name": "24",
+        "tourism": "information"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.829256,
+          -1.237042
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/747730094",
+      "properties": {
+        "@id": "node/747730094",
+        "information": "route_marker",
+        "ref": "10",
+        "survey:date": "2022-02-20",
+        "tourism": "information"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8242877,
+          -1.2413712
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/747730117",
+      "properties": {
+        "@id": "node/747730117",
+        "information": "guidepost",
+        "name": "18",
+        "tourism": "information"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.831305,
+          -1.2398736
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/748782348",
+      "properties": {
+        "@id": "node/748782348",
+        "information": "guidepost",
+        "name": "20",
+        "tourism": "information"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8312374,
+          -1.2414581
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/863104193",
+      "properties": {
+        "@id": "node/863104193",
+        "amenity": "parking"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.81461,
+          -1.2405527
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/863104194",
+      "properties": {
+        "@id": "node/863104194",
+        "amenity": "parking"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.814371,
+          -1.238487
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1136841298",
+      "properties": {
+        "@id": "way/1136841298",
+        "amenity": "toilets",
+        "building": "yes",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8205811,
+          -1.2420726
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1481605951",
+      "properties": {
+        "@id": "node/1481605951",
+        "barrier": "gate"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8550637,
+          -1.2389359
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1538956359",
+      "properties": {
+        "@id": "way/1538956359",
+        "access": "customers",
+        "amenity": "parking",
+        "capacity": "50",
+        "fee": "no",
+        "parking": "surface",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8148755,
+          -1.2358281
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1554843748",
+      "properties": {
+        "@id": "node/1554843748",
+        "amenity": "waste_basket",
+        "check_date": "2026-03-14",
+        "information": "guidepost",
+        "name": "27",
+        "tourism": "information"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8249416,
+          -1.2342315
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1554849682",
+      "properties": {
+        "@id": "node/1554849682",
+        "information": "guidepost",
+        "name": "17",
+        "tourism": "information"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.838434,
+          -1.24207
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1554849700",
+      "properties": {
+        "@id": "node/1554849700",
+        "information": "guidepost",
+        "name": "23",
+        "tourism": "information"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.84147,
+          -1.2412382
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1554849708",
+      "properties": {
+        "@id": "node/1554849708",
+        "information": "guidepost",
+        "name": "16",
+        "tourism": "information"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.839299,
+          -1.243434
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1554849718",
+      "properties": {
+        "@id": "node/1554849718",
+        "information": "guidepost",
+        "name": "21",
+        "tourism": "information"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8399153,
+          -1.2448482
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1554851721",
+      "properties": {
+        "@id": "node/1554851721",
+        "information": "guidepost",
+        "name": "7",
+        "tourism": "information"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.817251,
+          -1.2464617
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1554851731",
+      "properties": {
+        "@id": "node/1554851731",
+        "information": "guidepost",
+        "name": "5",
+        "tourism": "information"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.818676,
+          -1.2437565
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1562475927",
+      "properties": {
+        "@id": "node/1562475927",
+        "information": "guidepost",
+        "name": "15",
+        "tourism": "information"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.838289,
+          -1.245925
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1562490578",
+      "properties": {
+        "@id": "node/1562490578",
+        "information": "guidepost",
+        "ref": "19",
+        "survey:date": "2022-02-20",
+        "tourism": "information"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8296896,
+          -1.2393893
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2031534476",
+      "properties": {
+        "@id": "node/2031534476",
+        "barrier": "gate",
+        "designation": "Kenya Forest Service HQ front gate",
+        "name": "KFS Main Gate"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8459249,
+          -1.2509761
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2068386262",
+      "properties": {
+        "@id": "node/2068386262",
+        "name": "Bench",
+        "tourism": "viewpoint"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8180056,
+          -1.2417617
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2068386269",
+      "properties": {
+        "@id": "node/2068386269",
+        "barrier": "gate",
+        "bicycle": "yes",
+        "foot": "yes",
+        "horse": "yes",
+        "motorcar": "yes",
+        "motorcycle": "yes",
+        "name": "KFEET Gate"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8190871,
+          -1.2407915
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2068386280",
+      "properties": {
+        "@id": "node/2068386280",
+        "historic": "archaeological_site",
+        "name": "Mau-Mau Caves",
+        "natural": "cave_entrance"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8290883,
+          -1.2364192
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2068386428",
+      "properties": {
+        "@id": "node/2068386428",
+        "information": "guidepost",
+        "name": "28",
+        "tourism": "information"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8243761,
+          -1.2336645
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2068386667",
+      "properties": {
+        "@id": "node/2068386667",
+        "barrier": "gate",
+        "bicycle": "yes",
+        "foot": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8191838,
+          -1.240789
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2068386732",
+      "properties": {
+        "@id": "node/2068386732",
+        "information": "guidepost",
+        "name": "6",
+        "tourism": "information"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8166605,
+          -1.2428333
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2068386824",
+      "properties": {
+        "@id": "node/2068386824",
+        "information": "guidepost",
+        "name": "26",
+        "tourism": "information"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8262294,
+          -1.2347595
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2068417293",
+      "properties": {
+        "@id": "node/2068417293",
+        "barrier": "gate",
+        "name": "Karura Forest Gate A Limuru"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8172543,
+          -1.2473164
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2068421873",
+      "properties": {
+        "@id": "node/2068421873",
+        "information": "guidepost",
+        "name": "3",
+        "tourism": "information"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.828156,
+          -1.248654
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2068421886",
+      "properties": {
+        "@id": "node/2068421886",
+        "information": "guidepost",
+        "name": "8b",
+        "tourism": "information"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8306989,
+          -1.2478389
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2847798978",
+      "properties": {
+        "@id": "node/2847798978",
+        "information": "guidepost",
+        "name": "54",
+        "tourism": "information"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.815028,
+          -1.2466349
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2847824092",
+      "properties": {
+        "@id": "node/2847824092",
+        "information": "route_marker",
+        "name": "Marker 8",
+        "ref": "8",
+        "survey:date": "2022-02-20",
+        "tourism": "information"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8316199,
+          -1.2469278
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2847824180",
+      "properties": {
+        "@id": "node/2847824180",
+        "information": "guidepost",
+        "name": "15a",
+        "tourism": "information"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8352874,
+          -1.2437539
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2847824221",
+      "properties": {
+        "@id": "node/2847824221",
+        "information": "guidepost",
+        "name": "13c",
+        "tourism": "information"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.835969,
+          -1.245659
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2847824306",
+      "properties": {
+        "@id": "node/2847824306",
+        "information": "guidepost",
+        "name": "42",
+        "tourism": "information"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8434199,
+          -1.2376245
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2847824369",
+      "properties": {
+        "@id": "node/2847824369",
+        "information": "guidepost",
+        "name": "39",
+        "tourism": "information"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8404999,
+          -1.2374955
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2847941635",
+      "properties": {
+        "@id": "node/2847941635",
+        "barrier": "gate",
+        "bicycle": "yes",
+        "foot": "yes",
+        "horse": "no",
+        "motor_vehicle": "yes",
+        "name": "Main Gate"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.816451,
+          -1.2471606
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2847945648",
+      "properties": {
+        "@id": "node/2847945648",
+        "information": "guidepost",
+        "name": "14",
+        "tourism": "information"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8400468,
+          -1.2489762
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2847945663",
+      "properties": {
+        "@id": "node/2847945663",
+        "barrier": "gate"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8400244,
+          -1.2489661
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2847949503",
+      "properties": {
+        "@id": "node/2847949503",
+        "information": "guidepost",
+        "name": "29",
+        "tourism": "information"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.826219,
+          -1.233285
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2847949507",
+      "properties": {
+        "@id": "node/2847949507",
+        "information": "guidepost",
+        "name": "30",
+        "tourism": "information"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.826647,
+          -1.232239
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2847949514",
+      "properties": {
+        "@id": "node/2847949514",
+        "information": "guidepost",
+        "name": "37",
+        "tourism": "information"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8271996,
+          -1.2298171
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2847949542",
+      "properties": {
+        "@id": "node/2847949542",
+        "information": "guidepost",
+        "name": "44",
+        "tourism": "information"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.828729,
+          -1.226769
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2847949713",
+      "properties": {
+        "@id": "node/2847949713",
+        "information": "guidepost",
+        "name": "33a",
+        "tourism": "information"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8195703,
+          -1.230029
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2847949714",
+      "properties": {
+        "@id": "node/2847949714",
+        "information": "guidepost",
+        "name": "34",
+        "tourism": "information"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8222417,
+          -1.2272829
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2847949720",
+      "properties": {
+        "@id": "node/2847949720",
+        "information": "guidepost",
+        "name": "36",
+        "tourism": "information"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8263467,
+          -1.2294119
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2847949726",
+      "properties": {
+        "@id": "node/2847949726",
+        "information": "guidepost",
+        "name": "35",
+        "tourism": "information"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8246387,
+          -1.2285129
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2847949757",
+      "properties": {
+        "@id": "node/2847949757",
+        "information": "guidepost",
+        "name": "34a",
+        "tourism": "information"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8181397,
+          -1.2246807
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2847949913",
+      "properties": {
+        "@id": "node/2847949913",
+        "information": "guidepost",
+        "name": "33",
+        "tourism": "information"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8205432,
+          -1.2290341
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2847949919",
+      "properties": {
+        "@id": "node/2847949919",
+        "information": "guidepost",
+        "name": "32",
+        "tourism": "information"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8221328,
+          -1.2300259
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/4259466890",
+      "properties": {
+        "@id": "node/4259466890",
+        "alt_name": "samuel kamau",
+        "amenity": "bicycle_parking",
+        "bicycle_parking": "lockers",
+        "capacity": "30",
+        "covered": "yes",
+        "designation": "CynteQ Solutions",
+        "fee": "Ksh 500",
+        "int_name": "CynteQ Solutions",
+        "name": "Fika Bikeshare Docking System 1",
+        "operator": "CynteQ Solutions",
+        "source": "CynteQ Solutions",
+        "website": "https://www.cynteq.com/fika"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8437415,
+          -1.2398946
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/4304615716",
+      "properties": {
+        "@id": "node/4304615716",
+        "alt_name": "The River Cafe",
+        "amenity": "restaurant",
+        "cuisine": "international",
+        "name": "The River Café",
+        "opening_hours": "Mo-Su 07:00-18:30",
+        "phone": "+254725969891",
+        "survey:date": "2022-07-17",
+        "wheelchair": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8205103,
+          -1.2418653
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/4803107826",
+      "properties": {
+        "@id": "node/4803107826",
+        "access": "private",
+        "barrier": "gate"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8547792,
+          -1.2434337
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5106127622",
+      "properties": {
+        "@id": "node/5106127622",
+        "barrier": "gate"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8574002,
+          -1.2499859
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5106127679",
+      "properties": {
+        "@id": "node/5106127679",
+        "amenity": "parking"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.859789,
+          -1.2466087
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5106127885",
+      "properties": {
+        "@id": "node/5106127885",
+        "amenity": "parking"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8563367,
+          -1.248506
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5106128148",
+      "properties": {
+        "@id": "node/5106128148",
+        "barrier": "gate"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8471789,
+          -1.249898
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5106128570",
+      "properties": {
+        "@id": "node/5106128570",
+        "barrier": "gate"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8194551,
+          -1.2505316
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5106128573",
+      "properties": {
+        "@id": "node/5106128573",
+        "barrier": "gate"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8186954,
+          -1.2508696
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5106250806",
+      "properties": {
+        "@id": "node/5106250806",
+        "access": "private",
+        "barrier": "gate"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8562558,
+          -1.252095
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5106250810",
+      "properties": {
+        "@id": "node/5106250810",
+        "information": "board",
+        "name": "KISM",
+        "tourism": "information"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8574051,
+          -1.2499218
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5331536205",
+      "properties": {
+        "@id": "node/5331536205",
+        "addr:city": "Nairobi",
+        "addr:street": "Kiambu Road",
+        "amenity": "restaurant",
+        "name": "Vine Arch"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8383714,
+          -1.2237732
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5340914881",
+      "properties": {
+        "@id": "node/5340914881",
+        "name": "The Concord Hotel",
+        "tourism": "hotel"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8155075,
+          -1.2545372
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5340914882",
+      "properties": {
+        "@id": "node/5340914882",
+        "amenity": "restaurant",
+        "name": "Curry Flavors"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8155075,
+          -1.2542368
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5343403751",
+      "properties": {
+        "@id": "node/5343403751",
+        "name": "Kigwa Guest House",
+        "tourism": "guest_house"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8537527,
+          -1.2286967
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5348711550",
+      "properties": {
+        "@id": "node/5348711550",
+        "addr:city": "Nairobi",
+        "addr:housenumber": "Kiambu Rd, Nairobi City",
+        "addr:street": "Kiambu Road",
+        "amenity": "restaurant",
+        "name": "Walkabout Kiambu Road"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8400938,
+          -1.2285042
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5348711551",
+      "properties": {
+        "@id": "node/5348711551",
+        "addr:city": "Nairobi",
+        "addr:street": "Kiambu Road",
+        "amenity": "restaurant",
+        "name": "Cafe Columbiana"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8417296,
+          -1.2298149
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5348847782",
+      "properties": {
+        "@id": "node/5348847782",
+        "addr:city": "Nairobi",
+        "addr:street": "Ridgeways Springs",
+        "name": "Ridgeways Park Hotel",
+        "tourism": "hotel"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8439986,
+          -1.2310381
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5349001058",
+      "properties": {
+        "@id": "node/5349001058",
+        "addr:city": "Nairobi",
+        "addr:street": "Limuru Road",
+        "amenity": "restaurant",
+        "name": "Shangrila"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8207495,
+          -1.2498175
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5352458890",
+      "properties": {
+        "@id": "node/5352458890",
+        "name": "Fundii Centre for the Arts",
+        "tourism": "gallery"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8148642,
+          -1.2517497
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5352689848",
+      "properties": {
+        "@id": "node/5352689848",
+        "addr:city": "Nairobi",
+        "addr:housenumber": "ADIE's Garden Suites",
+        "addr:street": "Lobelia Drive",
+        "name": "ADIE's Garden Suites",
+        "tourism": "guest_house"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8134856,
+          -1.2280493
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5352931949",
+      "properties": {
+        "@id": "node/5352931949",
+        "amenity": "restaurant",
+        "name": "Villa Rock-Stop Falls"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8255303,
+          -1.2272909
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5352933505",
+      "properties": {
+        "@id": "node/5352933505",
+        "addr:housenumber": "United Nations Avenue, Ruaka Road, 16 Acacia Dr, Nairobi",
+        "amenity": "restaurant",
+        "name": "Boni Homestay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8241789,
+          -1.2228569
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5352936371",
+      "properties": {
+        "@id": "node/5352936371",
+        "addr:housenumber": "Daisy Road, Runda, Number 502, Nairobi",
+        "name": "The 140",
+        "tourism": "guest_house"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8261825,
+          -1.2231177
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5360180074",
+      "properties": {
+        "@id": "node/5360180074",
+        "addr:city": "Nairobi",
+        "addr:street": "Kiambu Road",
+        "amenity": "restaurant",
+        "name": "Peppercorn Bistro"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8403429,
+          -1.2253896
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5360180076",
+      "properties": {
+        "@id": "node/5360180076",
+        "addr:city": "Nairobi",
+        "addr:housenumber": "Kiambu Rd, Nairobi",
+        "addr:street": "Ridgeways Springs",
+        "amenity": "restaurant",
+        "name": "Pizza Inn Ridgeways",
+        "not:brand:wikidata": "Q4118850"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8403444,
+          -1.2258236
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5518868721",
+      "properties": {
+        "@id": "node/5518868721",
+        "information": "guidepost",
+        "name": "41a",
+        "tourism": "information"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8334033,
+          -1.2352663
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5561691983",
+      "properties": {
+        "@id": "node/5561691983",
+        "addr:city": "Nairobi",
+        "addr:housenumber": "Ciata Mall,",
+        "addr:street": "Kiambu Road",
+        "amenity": "cafe",
+        "brand": "Java House",
+        "brand:wikidata": "Q6959786",
+        "cuisine": "coffee_shop",
+        "name": "Java House",
+        "takeaway": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8387912,
+          -1.226296
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5927778335",
+      "properties": {
+        "@id": "node/5927778335",
+        "information": "guidepost",
+        "name": "Marker 8a",
+        "ref": "8a",
+        "tourism": "information"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.833544,
+          -1.247045
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6159312406",
+      "properties": {
+        "@id": "node/6159312406",
+        "information": "guidepost",
+        "name": "40a",
+        "tourism": "information"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8439087,
+          -1.2398552
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6164115760",
+      "properties": {
+        "@id": "node/6164115760",
+        "barrier": "gate"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8377517,
+          -1.2275941
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6164312038",
+      "properties": {
+        "@id": "node/6164312038",
+        "information": "guidepost",
+        "name": "4",
+        "tourism": "information"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8234028,
+          -1.2450378
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6171172034",
+      "properties": {
+        "@id": "node/6171172034",
+        "addr:city": "Nairobi",
+        "addr:street": "Marurui Road",
+        "name": "Karina Guest House",
+        "tourism": "hotel"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8543172,
+          -1.2239104
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6220298646",
+      "properties": {
+        "@id": "node/6220298646",
+        "barrier": "gate"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8402221,
+          -1.2243132
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6220298647",
+      "properties": {
+        "@id": "node/6220298647",
+        "barrier": "gate"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8392844,
+          -1.22531
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6224790469",
+      "properties": {
+        "@id": "node/6224790469",
+        "addr:city": "Nairobi",
+        "addr:street": "Ridgeways Road",
+        "name": "Ridgeville Resort and Conference Center",
+        "tourism": "hotel"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8443182,
+          -1.2231484
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6224913770",
+      "properties": {
+        "@id": "node/6224913770",
+        "addr:city": "Nairobi",
+        "addr:street": "Thika Road",
+        "name": "Prismatic Garden Girls Hostel",
+        "tourism": "hostel"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8551017,
+          -1.2527193
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6224913781",
+      "properties": {
+        "@id": "node/6224913781",
+        "addr:city": "Nairobi",
+        "addr:street": "Thika Road",
+        "name": "Amani Conference Centre",
+        "tourism": "hotel"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8581246,
+          -1.2517683
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6285782620",
+      "properties": {
+        "@id": "node/6285782620",
+        "barrier": "gate"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8376142,
+          -1.2262217
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6285782621",
+      "properties": {
+        "@id": "node/6285782621",
+        "barrier": "gate"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8387528,
+          -1.22568
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6503767358",
+      "properties": {
+        "@id": "node/6503767358",
+        "information": "guidepost",
+        "name": "2",
+        "tourism": "information"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.817732,
+          -1.2472261
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6503767359",
+      "properties": {
+        "@id": "node/6503767359",
+        "information": "guidepost",
+        "name": "6a",
+        "tourism": "information"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8154592,
+          -1.2436879
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6503768685",
+      "properties": {
+        "@id": "node/6503768685",
+        "amenity": "toilets",
+        "changing_table": "no",
+        "toilets:disposal": "pitlatrine",
+        "toilets:handwashing": "yes",
+        "unisex": "yes",
+        "wheelchair": "no"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.818079,
+          -1.2404392
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6503768688",
+      "properties": {
+        "@id": "node/6503768688",
+        "amenity": "toilets",
+        "check_date": "2026-03-14",
+        "check_date:wheelchair": "2026-03-14",
+        "fee": "no",
+        "toilets:disposal": "pitlatrine",
+        "unisex": "yes",
+        "wheelchair": "no"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8262511,
+          -1.2348301
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6503768690",
+      "properties": {
+        "@id": "node/6503768690",
+        "information": "guidepost",
+        "name": "37a",
+        "tourism": "information"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8285638,
+          -1.2298029
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6503768694",
+      "properties": {
+        "@id": "node/6503768694",
+        "amenity": "toilets",
+        "toilets:disposal": "pitlatrine",
+        "unisex": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8287986,
+          -1.2265508
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6503768695",
+      "properties": {
+        "@id": "node/6503768695",
+        "information": "guidepost",
+        "name": "38",
+        "tourism": "information"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8376661,
+          -1.2355053
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6503768696",
+      "properties": {
+        "@id": "node/6503768696",
+        "information": "guidepost",
+        "name": "41",
+        "tourism": "information"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8368248,
+          -1.236807
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6503768697",
+      "properties": {
+        "@id": "node/6503768697",
+        "information": "guidepost",
+        "name": "40",
+        "tourism": "information"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8397236,
+          -1.2381014
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6503768710",
+      "properties": {
+        "@id": "node/6503768710",
+        "access": "yes",
+        "amenity": "toilets",
+        "changing_table": "no",
+        "toilets:disposal": "pitlatrine",
+        "toilets:handwashing": "no",
+        "unisex": "yes",
+        "wheelchair": "no"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8381593,
+          -1.2459627
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6503768711",
+      "properties": {
+        "@id": "node/6503768711",
+        "information": "guidepost",
+        "name": "13b",
+        "tourism": "information"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8377431,
+          -1.2473475
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6503768714",
+      "properties": {
+        "@id": "node/6503768714",
+        "information": "guidepost",
+        "name": "15b",
+        "tourism": "information"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8347637,
+          -1.2434983
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6503768724",
+      "properties": {
+        "@id": "node/6503768724",
+        "information": "guidepost",
+        "name": "31",
+        "tourism": "information"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8252438,
+          -1.2315511
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6785023226",
+      "properties": {
+        "@id": "node/6785023226",
+        "barrier": "gate"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8590195,
+          -1.2538889
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6950727290",
+      "properties": {
+        "@id": "node/6950727290",
+        "barrier": "gate",
+        "name": "Gate E"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8151386,
+          -1.2465946
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6959825285",
+      "properties": {
+        "@id": "node/6959825285",
+        "amenity": "bench"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8212488,
+          -1.2353353
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6959863486",
+      "properties": {
+        "@id": "node/6959863486",
+        "amenity": "bench",
+        "backrest": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8231395,
+          -1.2320646
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6959873286",
+      "properties": {
+        "@id": "node/6959873286",
+        "amenity": "bench"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8224486,
+          -1.2335037
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6959899286",
+      "properties": {
+        "@id": "node/6959899286",
+        "amenity": "bench",
+        "backrest": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8253685,
+          -1.2343275
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6959899385",
+      "properties": {
+        "@id": "node/6959899385",
+        "amenity": "bench",
+        "backrest": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8245434,
+          -1.2339351
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/7008108311",
+      "properties": {
+        "@id": "node/7008108311",
+        "addr:city": "Muthiga",
+        "addr:street": "Msitu Avenue",
+        "amenity": "restaurant",
+        "name": "Muthaiga Dawns"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8550962,
+          -1.2433836
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/7008108313",
+      "properties": {
+        "@id": "node/7008108313",
+        "addr:city": "Nairobi",
+        "addr:street": "Tala Road",
+        "amenity": "restaurant",
+        "name": "The Horseshoe Village"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8371422,
+          -1.2293603
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/7232418160",
+      "properties": {
+        "@id": "node/7232418160",
+        "barrier": "gate"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8372353,
+          -1.2248514
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/8170633237",
+      "properties": {
+        "@id": "node/8170633237",
+        "addr:city": "Nairobi",
+        "addr:street": "Family Trail",
+        "amenity": "restaurant",
+        "name": "Karura Mess"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8447137,
+          -1.2497312
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/8987846717",
+      "properties": {
+        "@id": "node/8987846717",
+        "tourism": "picnic_site"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8265078,
+          -1.2390669
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/8987877017",
+      "properties": {
+        "@id": "node/8987877017",
+        "tourism": "picnic_site"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8189788,
+          -1.2417502
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/9470646571",
+      "properties": {
+        "@id": "node/9470646571",
+        "access": "customers",
+        "amenity": "parking",
+        "fee": "yes",
+        "parking": "surface"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8205047,
+          -1.242606
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/9521585217",
+      "properties": {
+        "@id": "node/9521585217",
+        "amenity": "bench",
+        "backrest": "yes",
+        "colour": "green",
+        "material": "wood",
+        "seats": "3",
+        "survey:date": "2022-02-20"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.822704,
+          -1.2448388
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/9521585218",
+      "properties": {
+        "@id": "node/9521585218",
+        "amenity": "bench",
+        "backrest": "yes",
+        "colour": "green",
+        "material": "wood",
+        "seats": "3",
+        "survey:date": "2022-02-20"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.823577,
+          -1.2441973
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/9521585219",
+      "properties": {
+        "@id": "node/9521585219",
+        "amenity": "bench",
+        "backrest": "yes",
+        "colour": "green",
+        "material": "wood",
+        "seats": "3",
+        "survey:date": "2022-02-20"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8243735,
+          -1.2413395
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/9521585221",
+      "properties": {
+        "@id": "node/9521585221",
+        "amenity": "bench",
+        "backrest": "yes",
+        "colour": "green",
+        "material": "wood",
+        "seats": "3",
+        "survey:date": "2022-02-20"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8307581,
+          -1.2456549
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/9521585222",
+      "properties": {
+        "@id": "node/9521585222",
+        "information": "route_marker",
+        "material": "metal",
+        "name": "Marker 8c",
+        "ref": "8c",
+        "survey:date": "2022-02-20",
+        "tourism": "information"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8310418,
+          -1.2459105
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/9521585317",
+      "properties": {
+        "@id": "node/9521585317",
+        "information": "route_marker",
+        "material": "wood",
+        "survey:date": "2022-02-20",
+        "tourism": "information"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8234725,
+          -1.2449905
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/9521585318",
+      "properties": {
+        "@id": "node/9521585318",
+        "amenity": "bench",
+        "backrest": "yes",
+        "colour": "green",
+        "material": "wood",
+        "seats": "3",
+        "survey:date": "2022-02-20"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8238719,
+          -1.2432255
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/9521585319",
+      "properties": {
+        "@id": "node/9521585319",
+        "amenity": "bench",
+        "backrest": "yes",
+        "colour": "green",
+        "material": "wood",
+        "seats": "3",
+        "survey:date": "2022-02-20"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8260607,
+          -1.2419872
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/9521585320",
+      "properties": {
+        "@id": "node/9521585320",
+        "information": "route_marker",
+        "ref": "8e",
+        "survey:date": "2022-02-20",
+        "tourism": "information"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8360978,
+          -1.2479553
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/9521585517",
+      "properties": {
+        "@id": "node/9521585517",
+        "amenity": "bench",
+        "backrest": "yes",
+        "colour": "green",
+        "material": "wood",
+        "seats": "3",
+        "survey:date": "2022-02-20"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8251326,
+          -1.2416429
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/9521585518",
+      "properties": {
+        "@id": "node/9521585518",
+        "amenity": "bench",
+        "backrest": "yes",
+        "colour": "green",
+        "material": "wood",
+        "seats": "3",
+        "survey:date": "2022-02-20"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8284083,
+          -1.2438245
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/9521585519",
+      "properties": {
+        "@id": "node/9521585519",
+        "information": "route_marker",
+        "ref": "16",
+        "survey:date": "2022-02-20",
+        "tourism": "information"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8392818,
+          -1.2431737
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/9521585520",
+      "properties": {
+        "@id": "node/9521585520",
+        "information": "guidepost",
+        "ref": "18",
+        "survey:date": "2022-02-20",
+        "tourism": "information"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8313252,
+          -1.2399046
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/9521585717",
+      "properties": {
+        "@id": "node/9521585717",
+        "amenity": "bench",
+        "backrest": "yes",
+        "colour": "green",
+        "material": "wood",
+        "seats": "3",
+        "survey:date": "2022-02-20"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8272479,
+          -1.2429218
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/9521585718",
+      "properties": {
+        "@id": "node/9521585718",
+        "amenity": "bench",
+        "backrest": "yes",
+        "colour": "green",
+        "material": "wood",
+        "seats": "3",
+        "survey:date": "2022-02-20"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8294926,
+          -1.2444295
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/9521585817",
+      "properties": {
+        "@id": "node/9521585817",
+        "information": "route_marker",
+        "ref": "8f",
+        "survey:date": "2022-02-20",
+        "tourism": "information"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8367371,
+          -1.247616
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/9521585818",
+      "properties": {
+        "@id": "node/9521585818",
+        "information": "route_marker",
+        "ref": "15",
+        "survey:date": "2022-02-20",
+        "tourism": "information"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8382914,
+          -1.2459207
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/9521585917",
+      "properties": {
+        "@id": "node/9521585917",
+        "information": "guidepost",
+        "survey:date": "2022-02-20",
+        "tourism": "information"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8392971,
+          -1.243269
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/9521586318",
+      "properties": {
+        "@id": "node/9521586318",
+        "amenity": "bench",
+        "backrest": "yes",
+        "colour": "green",
+        "material": "wood",
+        "seats": "3",
+        "survey:date": "2022-02-20"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8375049,
+          -1.2413376
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/9521586417",
+      "properties": {
+        "@id": "node/9521586417",
+        "amenity": "bench",
+        "backrest": "yes",
+        "colour": "green",
+        "material": "wood",
+        "seats": "3",
+        "survey:date": "2022-02-20"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8391423,
+          -1.2428958
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/9521586418",
+      "properties": {
+        "@id": "node/9521586418",
+        "information": "guidepost",
+        "ref": "17",
+        "survey:date": "2022-02-20",
+        "tourism": "information"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8385355,
+          -1.2421264
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/9521586419",
+      "properties": {
+        "@id": "node/9521586419",
+        "information": "route_marker",
+        "survey:date": "2022-02-20",
+        "tourism": "information"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8250104,
+          -1.2387985
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/9521586517",
+      "properties": {
+        "@id": "node/9521586517",
+        "amenity": "bench",
+        "backrest": "yes",
+        "colour": "green",
+        "material": "wood",
+        "seats": "3",
+        "survey:date": "2022-02-20"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8384932,
+          -1.2421928
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/9521586518",
+      "properties": {
+        "@id": "node/9521586518",
+        "amenity": "bench",
+        "backrest": "yes",
+        "colour": "green",
+        "material": "wood",
+        "seats": "3",
+        "survey:date": "2022-02-20"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.83814,
+          -1.2417855
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/9521586519",
+      "properties": {
+        "@id": "node/9521586519",
+        "amenity": "bench",
+        "backrest": "yes",
+        "colour": "green",
+        "material": "wood",
+        "seats": "3",
+        "survey:date": "2022-02-20"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8337537,
+          -1.2403203
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/9810272388",
+      "properties": {
+        "@id": "node/9810272388",
+        "barrier": "gate"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8398434,
+          -1.2508049
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/9810272408",
+      "properties": {
+        "@id": "node/9810272408",
+        "barrier": "gate"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8383053,
+          -1.2459464
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/9810358818",
+      "properties": {
+        "@id": "node/9810358818",
+        "barrier": "gate"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8399304,
+          -1.2448868
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/9812118117",
+      "properties": {
+        "@id": "node/9812118117",
+        "information": "guidepost",
+        "ref": "5a",
+        "survey:date": "2022-06-12",
+        "tourism": "information"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8184372,
+          -1.2443589
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/9921961520",
+      "properties": {
+        "@id": "node/9921961520",
+        "amenity": "bench",
+        "backrest": "yes",
+        "colour": "green",
+        "material": "steel",
+        "seats": "3",
+        "survey:date": "2022-07-31"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8204759,
+          -1.2444856
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/9922041717",
+      "properties": {
+        "@id": "node/9922041717",
+        "information": "guidepost",
+        "ref": "5b",
+        "survey:date": "2022-07-31",
+        "tourism": "information"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8204527,
+          -1.24445
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/9922041718",
+      "properties": {
+        "@id": "node/9922041718",
+        "amenity": "bench",
+        "backrest": "yes",
+        "colour": "green",
+        "material": "steel",
+        "seats": "3",
+        "survey:date": "2022-07-31"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8197441,
+          -1.2446109
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/9922041719",
+      "properties": {
+        "@id": "node/9922041719",
+        "amenity": "bench",
+        "backrest": "yes",
+        "colour": "green",
+        "material": "steel",
+        "seats": "3",
+        "survey:date": "2022-07-31"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8194665,
+          -1.2445043
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/9922041817",
+      "properties": {
+        "@id": "node/9922041817",
+        "amenity": "bench",
+        "backrest": "yes",
+        "colour": "green",
+        "material": "steel",
+        "seats": "3",
+        "survey:date": "2022-07-31"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8200189,
+          -1.2446323
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/10080455917",
+      "properties": {
+        "@id": "node/10080455917",
+        "amenity": "restaurant",
+        "name": "Walk about kiambu road"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8402195,
+          -1.2287849
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/10080456617",
+      "properties": {
+        "@id": "node/10080456617",
+        "name": "Rigdeways park hotel",
+        "tourism": "hotel"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8439421,
+          -1.230775
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/11240466003",
+      "properties": {
+        "@id": "node/11240466003",
+        "tourism": "viewpoint"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8203846,
+          -1.2244311
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/11594008756",
+      "properties": {
+        "@id": "node/11594008756",
+        "access": "private",
+        "barrier": "gate",
+        "locked": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8302304,
+          -1.2547645
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12194249064",
+      "properties": {
+        "@id": "node/12194249064",
+        "amenity": "bench",
+        "backrest": "yes",
+        "colour": "green",
+        "material": "wood"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.835005,
+          -1.2345658
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12299458601",
+      "properties": {
+        "@id": "node/12299458601",
+        "amenity": "bench"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8390833,
+          -1.2498551
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12313712701",
+      "properties": {
+        "@id": "node/12313712701",
+        "amenity": "bench",
+        "backrest": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8230491,
+          -1.238573
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12313717701",
+      "properties": {
+        "@id": "node/12313717701",
+        "amenity": "bench"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8245667,
+          -1.2405265
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12330715401",
+      "properties": {
+        "@id": "node/12330715401",
+        "amenity": "bench"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8376515,
+          -1.240029
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12330754801",
+      "properties": {
+        "@id": "node/12330754801",
+        "amenity": "bench"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8404858,
+          -1.2406827
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12334505201",
+      "properties": {
+        "@id": "node/12334505201",
+        "amenity": "bench"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8313902,
+          -1.231682
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12334530901",
+      "properties": {
+        "@id": "node/12334530901",
+        "amenity": "bench"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8286514,
+          -1.2297997
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12339271502",
+      "properties": {
+        "@id": "node/12339271502",
+        "barrier": "gate"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8487783,
+          -1.2301019
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12350800704",
+      "properties": {
+        "@id": "node/12350800704",
+        "barrier": "gate"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8429611,
+          -1.2258295
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12351212527",
+      "properties": {
+        "@id": "node/12351212527",
+        "barrier": "gate"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8506799,
+          -1.2273038
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12351213492",
+      "properties": {
+        "@id": "node/12351213492",
+        "barrier": "gate"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8507436,
+          -1.2290361
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12355084601",
+      "properties": {
+        "@id": "node/12355084601",
+        "amenity": "bench",
+        "backrest": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.82048,
+          -1.2384289
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12355175307",
+      "properties": {
+        "@id": "node/12355175307",
+        "barrier": "gate"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8528224,
+          -1.2541617
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12357514801",
+      "properties": {
+        "@id": "node/12357514801",
+        "amenity": "bench"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8208711,
+          -1.2312058
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12357518401",
+      "properties": {
+        "@id": "node/12357518401",
+        "amenity": "bench"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8203789,
+          -1.2307198
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12357530401",
+      "properties": {
+        "@id": "node/12357530401",
+        "amenity": "bench"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8181594,
+          -1.2287818
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12357552001",
+      "properties": {
+        "@id": "node/12357552001",
+        "amenity": "bench"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8176947,
+          -1.2244599
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12357565601",
+      "properties": {
+        "@id": "node/12357565601",
+        "amenity": "toilets"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8192319,
+          -1.2252848
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12357565602",
+      "properties": {
+        "@id": "node/12357565602",
+        "amenity": "bench"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8192128,
+          -1.225333
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12357565701",
+      "properties": {
+        "@id": "node/12357565701",
+        "amenity": "bench"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8192023,
+          -1.2253199
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12357565801",
+      "properties": {
+        "@id": "node/12357565801",
+        "amenity": "bench"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8191817,
+          -1.2253175
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12357772601",
+      "properties": {
+        "@id": "node/12357772601",
+        "amenity": "bench"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8203743,
+          -1.2244469
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12357919361",
+      "properties": {
+        "@id": "node/12357919361",
+        "barrier": "gate"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8335159,
+          -1.2484834
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12357924301",
+      "properties": {
+        "@id": "node/12357924301",
+        "amenity": "bench"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.842271,
+          -1.2377573
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12357933301",
+      "properties": {
+        "@id": "node/12357933301",
+        "amenity": "bench"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8404895,
+          -1.2374929
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12357933302",
+      "properties": {
+        "@id": "node/12357933302",
+        "amenity": "bench"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8396093,
+          -1.2380708
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12360995162",
+      "properties": {
+        "@id": "node/12360995162",
+        "barrier": "gate"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8475531,
+          -1.225066
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12360997482",
+      "properties": {
+        "@id": "node/12360997482",
+        "barrier": "gate"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8237142,
+          -1.2501028
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12361104814",
+      "properties": {
+        "@id": "node/12361104814",
+        "barrier": "gate"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.847635,
+          -1.231525
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12978677994",
+      "properties": {
+        "@id": "node/12978677994",
+        "barrier": "gate"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8198448,
+          -1.2507988
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13075356215",
+      "properties": {
+        "@id": "node/13075356215",
+        "amenity": "bench"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8177087,
+          -1.2419847
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13075356216",
+      "properties": {
+        "@id": "node/13075356216",
+        "amenity": "bench"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8178153,
+          -1.2418831
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13075356217",
+      "properties": {
+        "@id": "node/13075356217",
+        "amenity": "bench"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8180019,
+          -1.2417501
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13075357894",
+      "properties": {
+        "@id": "node/13075357894",
+        "amenity": "bench",
+        "backrest": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8238814,
+          -1.2386893
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13075357895",
+      "properties": {
+        "@id": "node/13075357895",
+        "amenity": "bench"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8267992,
+          -1.2389588
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13075357896",
+      "properties": {
+        "@id": "node/13075357896",
+        "amenity": "bench"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8273881,
+          -1.2390711
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13075357897",
+      "properties": {
+        "@id": "node/13075357897",
+        "amenity": "bench"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.82974,
+          -1.2395134
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/14018357476",
+      "properties": {
+        "@id": "node/14018357476",
+        "amenity": "toilets",
+        "name": "Longdrop Toilet"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8262492,
+          -1.235018
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/14079795581",
+      "properties": {
+        "@id": "node/14079795581",
+        "historic": "archaeological_site",
+        "name": "Caves of Karura Forest",
+        "natural": "cave_entrance"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8311569,
+          -1.2360943
+        ]
+      }
+    }
+  ]
+}

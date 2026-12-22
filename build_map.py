@@ -29,14 +29,14 @@ m = folium.Map(
 # Free, no-API-key basemaps
 folium.TileLayer(
     tiles="https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",
-    attr="Tiles ? Esri ? Sources: Esri, OpenStreetMap contributors",
+    attr="Tiles © Esri — Sources: Esri, OpenStreetMap contributors",
     name="Topo Map",
     show=True,
 ).add_to(m)
 
 folium.TileLayer(
     tiles="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-    attr="Tiles ? Esri ? Source: Esri, Maxar, Earthstar Geographics",
+    attr="Tiles © Esri — Source: Esri, Maxar, Earthstar Geographics",
     name="Satellite",
     show=False,
 ).add_to(m)
@@ -47,7 +47,6 @@ folium.TileLayer(
     show=False,
 ).add_to(m)
 
-# Helper to build honest HTML popups (skips empty/NaN fields)
 def make_popup_html(row, fields, fallback):
     lines = []
     for col, label in fields:
@@ -56,6 +55,16 @@ def make_popup_html(row, fields, fallback):
             if pd.notna(val) and str(val).strip() not in ("", "nan", "None"):
                 lines.append(f"<b>{label}:</b> {val}")
     return "<br>".join(lines) if lines else f"<i>{fallback}</i>"
+
+def walk_button(lat, lon):
+    url = f"https://www.google.com/maps/dir/?api=1&destination={lat:.6f},{lon:.6f}&travelmode=walking"
+    return (
+        f'<a href="{url}" target="_blank" '
+        f'style="display:inline-block;margin-top:8px;padding:6px 12px;'
+        f'background:#1b5e20;color:#fff;text-decoration:none;'
+        f'border-radius:4px;font-weight:bold;font-size:12px;">'
+        f'Walk here</a>'
+    )
 
 # 3. Forest Boundary
 fg_boundary = folium.FeatureGroup(name="Forest Boundary", show=True)
@@ -90,7 +99,7 @@ for _, row in trails.iterrows():
     ).add_to(fg_trails)
 fg_trails.add_to(m)
 
-# 5. Point layers helper
+# 5. Point layers with Walk here button in every popup
 poi_fields = [
     ("name", "Name"),
     ("ref", "Junction/Ref"),
@@ -108,9 +117,7 @@ def add_poi_layer(gdf, layer_name, color, icon_name):
     fg = folium.FeatureGroup(name=layer_name, show=True)
     for _, row in gdf.iterrows():
         html = make_popup_html(row, poi_fields, "Unconfirmed OSM feature")
-        lat, lon = row.geometry.y, row.geometry.x
-        nav_url = f"https://www.google.com/maps/dir/?api=1&destination={lat:.6f},{lon:.6f}&travelmode=walking"
-        html += f'<br><br><a href="{nav_url}" target="_blank" style="display:inline-block;padding:5px 10px;background:#1b5e20;color:#fff;text-decoration:none;border-radius:4px;font-weight:bold;">Walk here</a>' 
+        html += "<br>" + walk_button(row.geometry.y, row.geometry.x)
         folium.Marker(
             location=[row.geometry.y, row.geometry.x],
             icon=folium.Icon(color=color, icon=icon_name, prefix="fa"),
@@ -123,16 +130,13 @@ add_poi_layer(gates, "Gates", "green", "sign-in")
 add_poi_layer(attractions, "Attractions", "orange", "star")
 add_poi_layer(facilities, "Facilities", "blue", "info-circle")
 
-# 6. Search bar over ALL named POIs (gates + attractions + facilities)
+# 6. Hidden Search Index + Search bar that AUTO-OPENS popup with "Walk here"
 searchable_parts = []
 for gdf, cat in [(gates, "Gate"), (attractions, "Attraction"), (facilities, "Facility")]:
     if not gdf.empty and "name" in gdf.columns:
         named = gdf[gdf["name"].notna() & (gdf["name"].astype(str).str.strip() != "")].copy()
         named["category"] = cat
-        named["nav_link"] = named.geometry.apply(
-            lambda pt: f'<a href="https://www.google.com/maps/dir/?api=1&destination={pt.y:.6f},{pt.x:.6f}&travelmode=walking" target="_blank" style="display:inline-block;margin-top:4px;padding:4px 9px;background:#1b5e20;color:#fff;text-decoration:none;border-radius:4px;font-weight:bold;">Walk here</a>'
-        )
-        searchable_parts.append(named[["name", "category", "nav_link", "geometry"]])
+        searchable_parts.append(named[["name", "category", "geometry"]])
 
 if searchable_parts:
     searchable = gpd.GeoDataFrame(pd.concat(searchable_parts, ignore_index=True), crs="EPSG:4326")
@@ -142,12 +146,9 @@ if searchable_parts:
         show=True,
         control=False,
         marker=folium.CircleMarker(radius=0, opacity=0, fill_opacity=0),
-        popup=folium.GeoJsonPopup(
-            fields=["name", "category", "nav_link"],
-            aliases=["Name:", "Type:", "Directions:"],
-        ),
     ).add_to(m)
-    Search(
+
+    search_ctrl = Search(
         layer=search_layer,
         geom_type="Point",
         search_label="name",
@@ -155,7 +156,35 @@ if searchable_parts:
         collapsed=False,
     ).add_to(m)
 
-# 7. Live GPS location + Layer toggle
+    # Auto-open a popup with "Walk here" when a user selects a search result
+    auto_popup_js = f"""
+    <script>
+    window.addEventListener("load", function() {{
+        setTimeout(function() {{
+            var mapObj = {m.get_name()};
+            var searchObj = {search_ctrl.get_name()};
+            searchObj.on("search:locationfound", function(e) {{
+                var lat = e.latlng.lat.toFixed(6);
+                var lon = e.latlng.lng.toFixed(6);
+                var name = (e.layer && e.layer.feature && e.layer.feature.properties.name) || e.text || "Selected place";
+                var cat = (e.layer && e.layer.feature && e.layer.feature.properties.category) || "";
+                var url = "https://www.google.com/maps/dir/?api=1&destination=" + lat + "," + lon + "&travelmode=walking";
+                var html = "<b>" + name + "</b>"
+                    + (cat ? "<br><i>" + cat + "</i>" : "")
+                    + "<br><small>" + lat + ", " + lon + "</small>"
+                    + '<br><a href="' + url + '" target="_blank" '
+                    + 'style="display:inline-block;margin-top:8px;padding:6px 12px;'
+                    + 'background:#1b5e20;color:#fff;text-decoration:none;'
+                    + 'border-radius:4px;font-weight:bold;font-size:12px;">Walk here</a>';
+                L.popup({{maxWidth: 240}}).setLatLng(e.latlng).setContent(html).openOn(mapObj);
+            }});
+        }}, 400);
+    }});
+    </script>
+    """
+    m.get_root().html.add_child(folium.Element(auto_popup_js))
+
+# 7. Live GPS + Layer toggle
 LocateControl(auto_start=False, flyTo=True, strings={"title": "Show my location"}).add_to(m)
 folium.LayerControl(collapsed=False).add_to(m)
 
@@ -174,4 +203,4 @@ disclaimer = f"""
 m.get_root().html.add_child(folium.Element(disclaimer))
 
 m.save("index.html")
-print("Saved full Version 1 map -> index.html")
+print("Rebuilt index.html with auto-popup 'Walk here' button!")

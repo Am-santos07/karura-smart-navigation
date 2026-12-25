@@ -84,7 +84,8 @@ fg_boundary.add_to(m)
 trail_fields = [
     ("name", "Name"),
     ("ref", "Junction/Ref"),
-    ("highway", "Type"),
+    ("route_class", "Category"),
+    ("highway", "OSM Type"),
     ("surface", "Surface"),
     ("foot", "Walking"),
     ("bicycle", "Cycling"),
@@ -95,7 +96,11 @@ for _, row in trails.iterrows():
     html = make_popup_html(row, trail_fields, "Unconfirmed OSM trail (no details yet)")
     folium.GeoJson(
         row.geometry,
-        style_function=lambda _: {"color": "#795548", "weight": 2.5},
+        style_function=(lambda _, rc=str(row.get("route_class", "Forest Trail")): (
+            {"color": "#6d4c41", "weight": 3.0, "opacity": 0.95} if rc == "Forest Trail"
+            else {"color": "#546e7a", "weight": 2.0, "dashArray": "5, 5", "opacity": 0.85} if rc == "Access Road"
+            else {"color": "#90a4ae", "weight": 1.5, "opacity": 0.55}
+        )),
         tooltip=str(row["name"]) if "name" in row and pd.notna(row["name"]) else None,
         popup=folium.Popup(html, max_width=260),
     ).add_to(fg_trails)
@@ -223,13 +228,13 @@ if not trails.empty and "name" in trails.columns:
 t_named = trails[
     trails["name"].notna()
     & (trails["name"].astype(str).str.strip() != "")
-    & (~trails["name"].astype(str).str.strip().str.lower().isin(NON_TRAIL_ROADS))
+    & (trails["route_class"] == "Forest Trail")
 ].copy()
-    t_named = t_named.drop_duplicates(subset=["name"])
-    t_named_m = t_named.to_crs(epsg=32737)
-    t_named["geometry"] = t_named_m.geometry.interpolate(0.5, normalized=True).to_crs(epsg=4326)
-    t_named["category"] = "Trail"
-    searchable_parts.append(t_named[["name", "category", "geometry"]])
+t_named = t_named.drop_duplicates(subset=["name"])
+t_named_m = t_named.to_crs(epsg=32737)
+t_named["geometry"] = t_named_m.geometry.interpolate(0.5, normalized=True).to_crs(epsg=4326)
+t_named["category"] = "Trail"
+searchable_parts.append(t_named[["name", "category", "geometry"]])
 
 if searchable_parts:
     searchable = gpd.GeoDataFrame(pd.concat(searchable_parts, ignore_index=True), crs="EPSG:4326")
@@ -784,7 +789,7 @@ m.get_root().html.add_child(folium.Element(mobile_polish_html))
 trail_lines_dict = {}
 if not trails.empty and "name" in trails.columns:
     t_m = trails.to_crs(epsg=32737)
-    for idx, row in trails[trails["name"].notna() & (~trails["name"].astype(str).str.strip().str.lower().isin(NON_TRAIL_ROADS))].iterrows():
+    for idx, row in trails[trails["name"].notna() & (trails["route_class"] == "Forest Trail")].iterrows():
         tname = str(row["name"]).strip()
         if not tname:
             continue
@@ -849,6 +854,51 @@ trail_hl_js = (
     .replace("__SEARCH_NAME__", search_ctrl.get_name())
 )
 m.get_root().html.add_child(folium.Element(trail_hl_js))
+
+# === COLLAPSIBLE LEGEND ===
+legend_html = """
+<div id="map-legend-wrap" style="position:fixed;bottom:118px;left:10px;z-index:9997;font-family:sans-serif;font-size:11px;">
+  <button id="legend-toggle" type="button" style="
+    background:rgba(255,255,255,0.95);border:1px solid #bbb;border-radius:6px;
+    padding:5px 10px;font-weight:bold;color:#1b5e20;cursor:pointer;
+    box-shadow:0 1px 4px rgba(0,0,0,0.22);">Legend</button>
+  <div id="legend-body" style="
+    display:none;margin-top:6px;background:rgba(255,255,255,0.96);padding:9px 11px;
+    border-radius:8px;width:205px;line-height:1.6;box-shadow:0 2px 8px rgba(0,0,0,0.25);">
+    <div style="font-weight:bold;color:#1b5e20;margin-bottom:4px;">Map Key</div>
+    <div><span style="display:inline-block;width:22px;height:0;border-top:3px solid #1b5e20;vertical-align:middle;margin-right:6px;"></span>Gazetted Boundary</div>
+    <div><span style="display:inline-block;width:22px;height:0;border-top:3px solid #6d4c41;vertical-align:middle;margin-right:6px;"></span>Forest Trail</div>
+    <div><span style="display:inline-block;width:22px;height:0;border-top:2px dashed #546e7a;vertical-align:middle;margin-right:6px;"></span>Access Road</div>
+    <div><span style="display:inline-block;width:22px;height:0;border-top:2px solid #90a4ae;vertical-align:middle;margin-right:6px;"></span>Perimeter Road</div>
+    <div><span style="display:inline-block;width:22px;height:0;border-top:4px solid #1565c0;vertical-align:middle;margin-right:6px;"></span>Fastest Route</div>
+    <div><span style="display:inline-block;width:22px;height:0;border-top:3px dashed #e65100;vertical-align:middle;margin-right:6px;"></span>Off-trail Gap</div>
+    <hr style="border:none;border-top:1px solid #e0e0e0;margin:5px 0;">
+    <div><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#388e3c;vertical-align:middle;margin-right:6px;"></span>Gate &nbsp;&nbsp;<span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#f57c00;vertical-align:middle;margin-right:6px;"></span>Attraction</div>
+    <div><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#6a1b9a;color:#fff;font-size:8px;line-height:12px;text-align:center;vertical-align:middle;margin-right:6px;">7</span>Junction Post (zoom 16+)</div>
+    <div style="margin-top:3px;">
+      <span style="display:inline-block;width:16px;height:16px;border-radius:50%;background:#1565c0;color:#fff;font-size:9px;font-weight:bold;line-height:16px;text-align:center;">P</span> Parking &nbsp;
+      <span style="display:inline-block;width:16px;height:16px;border-radius:50%;background:#00838f;color:#fff;font-size:7px;font-weight:bold;line-height:16px;text-align:center;">WC</span> Toilets
+    </div>
+    <div style="margin-top:2px;">
+      <span style="display:inline-block;width:16px;height:16px;border-radius:50%;background:#d84315;color:#fff;font-size:9px;line-height:16px;text-align:center;"><i class="fa fa-cutlery"></i></span> Food &nbsp;
+      <span style="display:inline-block;width:16px;height:16px;border-radius:50%;background:#2e7d32;color:#fff;font-size:9px;line-height:16px;text-align:center;"><i class="fa fa-tree"></i></span> Picnic &nbsp;
+      <span style="display:inline-block;width:16px;height:16px;border-radius:50%;background:#0288d1;color:#fff;font-size:9px;line-height:16px;text-align:center;"><i class="fa fa-tint"></i></span> Water
+    </div>
+  </div>
+</div>
+<script>
+window.addEventListener("load", function() {
+  var btn = document.getElementById("legend-toggle");
+  var body = document.getElementById("legend-body");
+  if (btn && body) {
+    btn.addEventListener("click", function() {
+      body.style.display = (body.style.display === "none") ? "block" : "none";
+    });
+  }
+});
+</script>
+"""
+m.get_root().html.add_child(folium.Element(legend_html))
 
 m.save("index.html")
 print("Rebuilt index.html with auto-popup 'Walk here' button!")

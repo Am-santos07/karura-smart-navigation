@@ -233,7 +233,7 @@ routing_widget = """
     width: 245px; box-shadow: 0 2px 8px rgba(0,0,0,0.28);">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
         <b style="color:#1b5e20;font-size:13px;">Find Fastest Trail</b>
-        <button id="route-toggle-btn" type="button" style="border:none;background:none;cursor:pointer;font-size:14px;color:#555;" title="Minimize">?</button>
+        <button id="route-toggle-btn" type="button" style="border:none;background:none;cursor:pointer;font-size:14px;color:#555;" title="Minimize">&minus;</button>
     </div>
     <div id="route-body">
         <label style="display:block;font-weight:bold;margin-top:4px;">From</label>
@@ -281,7 +281,7 @@ routing_widget = """
     toggleBtn.addEventListener("click", function() {
         if (routeBody.style.display === "none") {
             routeBody.style.display = "block";
-            toggleBtn.textContent = "?";
+            toggleBtn.innerHTML = "&minus;";
         } else {
             routeBody.style.display = "none";
             toggleBtn.textContent = "+";
@@ -398,14 +398,25 @@ routing_widget = """
             return;
         }
 
-        routeLayer = L.layerGroup([
+        var layers = [
             L.polyline(bestRes.path, { color: "#00e5ff", weight: 9, opacity: 0.7 }),
             L.polyline(bestRes.path, { color: "#1565c0", weight: 4, opacity: 1.0 }),
-            L.circleMarker([startLat, startLon], { radius: 6, color: "#fff", fillColor: "#2e7d32", fillOpacity: 1, weight: 2 }),
-            L.circleMarker([bestGate.lat, bestGate.lon], { radius: 7, color: "#fff", fillColor: "#d32f2f", fillOpacity: 1, weight: 2 }),
-        ]).addTo(mapObj);
+        ];
+        // Dashed connector if start or gate sits off the mapped OSM trail
+        var startNodePt = bestRes.path[0];
+        var endNodePt = bestRes.path[bestRes.path.length - 1];
+        if (s.distM > 15) {
+            layers.push(L.polyline([[startLat, startLon], startNodePt], { color: "#e65100", weight: 3, dashArray: "6, 8" }));
+        }
+        if (bestEndSnap > 15) {
+            layers.push(L.polyline([endNodePt, [bestGate.lat, bestGate.lon]], { color: "#e65100", weight: 3, dashArray: "6, 8" }));
+        }
+        layers.push(L.circleMarker([startLat, startLon], { radius: 6, color: "#fff", fillColor: "#2e7d32", fillOpacity: 1, weight: 2 }));
+        layers.push(L.circleMarker([bestGate.lat, bestGate.lon], { radius: 7, color: "#fff", fillColor: "#d32f2f", fillOpacity: 1, weight: 2 }));
+        routeLayer = L.layerGroup(layers).addTo(mapObj);
 
-        mapObj.fitBounds(L.polyline(bestRes.path).getBounds(), { padding: [50, 50] });
+        var allPts = bestRes.path.concat([[startLat, startLon], [bestGate.lat, bestGate.lon]]);
+        mapObj.fitBounds(L.polyline(allPts).getBounds(), { padding: [50, 50] });
 
         var warn = "";
         if (s.distM > 80 || bestEndSnap > 80) {
@@ -414,7 +425,7 @@ routing_widget = """
         }
 
         resultDiv.innerHTML =
-            '<b>' + startLabel + ' ? ' + bestGate.name + '</b><br>' +
+            '<b>' + startLabel + ' &rarr; ' + bestGate.name + '</b><br>' +
             'Distance: <b>' + (bestRes.distM / 1000).toFixed(2) + ' km</b><br>' +
             'Est. walking time: <b>~' + bestRes.timeMin.toFixed(1) + ' min</b>' +
             warn;

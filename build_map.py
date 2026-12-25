@@ -96,6 +96,7 @@ for _, row in trails.iterrows():
     folium.GeoJson(
         row.geometry,
         style_function=lambda _: {"color": "#795548", "weight": 2.5},
+        tooltip=str(row["name"]) if "name" in row and pd.notna(row["name"]) else None,
         popup=folium.Popup(html, max_width=260),
     ).add_to(fg_trails)
 fg_trails.add_to(m)
@@ -210,6 +211,15 @@ for gdf, cat in [(gates, "Gate"), (attractions, "Attraction"), (facilities, "Fac
         named["category"] = cat
         searchable_parts.append(named[["name", "category", "geometry"]])
 
+# Add named trails (one midpoint per unique trail name) to Search Index
+if not trails.empty and "name" in trails.columns:
+    t_named = trails[trails["name"].notna() & (trails["name"].astype(str).str.strip() != "")].copy()
+    t_named = t_named.drop_duplicates(subset=["name"])
+    t_named_m = t_named.to_crs(epsg=32737)
+    t_named["geometry"] = t_named_m.geometry.interpolate(0.5, normalized=True).to_crs(epsg=4326)
+    t_named["category"] = "Trail"
+    searchable_parts.append(t_named[["name", "category", "geometry"]])
+
 if searchable_parts:
     searchable = gpd.GeoDataFrame(pd.concat(searchable_parts, ignore_index=True), crs="EPSG:4326")
     search_layer = folium.GeoJson(
@@ -224,7 +234,7 @@ if searchable_parts:
         layer=search_layer,
         geom_type="Point",
         search_label="name",
-        placeholder="Search gates, waterfalls, cafes...",
+        placeholder="Search trails, gates, attractions...",
         collapsed=False,
     ).add_to(m)
 

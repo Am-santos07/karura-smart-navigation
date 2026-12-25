@@ -126,10 +126,11 @@ def add_poi_layer(gdf, layer_name, color, icon_name):
             tooltip=row["name"] if "name" in row and pd.notna(row["name"]) else layer_name[:-1],
         ).add_to(fg)
     fg.add_to(m)
+    return fg
 
-add_poi_layer(gates, "Gates", "green", "sign-in")
-add_poi_layer(attractions, "Attractions", "orange", "star")
-add_poi_layer(facilities, "Facilities", "blue", "info-circle")
+fg_gates = add_poi_layer(gates, "Gates", "green", "sign-in")
+fg_attractions = add_poi_layer(attractions, "Attractions", "orange", "star")
+fg_facilities = add_poi_layer(facilities, "Facilities", "blue", "info-circle")
 
 # Trail Junction Signposts (clean small numbered badges)
 fg_junctions = folium.FeatureGroup(name="Junctions (Trail Posts)", show=True)
@@ -499,6 +500,56 @@ routing_widget = (
     .replace("__MAP_NAME__", m.get_name())
 )
 m.get_root().html.add_child(folium.Element(routing_widget))
+
+# === ZOOM DECLUTTER ===
+zoom_declutter_js = f"""
+<div id="zoom-hint" style="
+    position: fixed; top: 12px; left: 50%; transform: translateX(-50%); z-index: 9998;
+    background: rgba(255,255,255,0.92); padding: 4px 10px; border-radius: 14px;
+    font-family: sans-serif; font-size: 11px; color: #1b5e20; font-weight: bold;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.22); pointer-events: none;">
+    Zoom in to reveal attractions, facilities &amp; junction posts
+</div>
+<script>
+window.addEventListener("load", function() {{
+    setTimeout(function() {{
+        var mapObj = {m.get_name()};
+        var fgAttr = {fg_attractions.get_name()};
+        var fgFac = {fg_facilities.get_name()};
+        var fgJunc = {fg_junctions.get_name()};
+        var hint = document.getElementById("zoom-hint");
+
+        function setGroupVisible(fg, visible) {{
+            fg.eachLayer(function(layer) {{
+                if (layer._icon) layer._icon.style.display = visible ? "" : "none";
+                if (layer._shadow) layer._shadow.style.display = visible ? "" : "none";
+            }});
+        }}
+
+        function updateByZoom() {{
+            var z = mapObj.getZoom();
+            setGroupVisible(fgAttr, z >= 15);
+            setGroupVisible(fgFac, z >= 15);
+            setGroupVisible(fgJunc, z >= 16);
+            if (z >= 16) {{
+                hint.style.display = "none";
+            }} else if (z === 15) {{
+                hint.style.display = "block";
+                hint.textContent = "Zoom in once more for numbered junction posts";
+            }} else {{
+                hint.style.display = "block";
+                hint.textContent = "Zoom in to reveal attractions, facilities & junction posts";
+            }}
+        }}
+
+        mapObj.on("zoomend", updateByZoom);
+        mapObj.on("overlayadd", updateByZoom);
+        updateByZoom();
+    }}, 350);
+}});
+</script>
+"""
+m.get_root().html.add_child(folium.Element(zoom_declutter_js))
 
 m.save("index.html")
 print("Rebuilt index.html with auto-popup 'Walk here' button!")

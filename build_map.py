@@ -15,6 +15,7 @@ trails = gpd.read_file(CLEAN / "trails.geojson")
 gates = gpd.read_file(CLEAN / "gates.geojson")
 attractions = gpd.read_file(CLEAN / "attractions.geojson")
 facilities = gpd.read_file(CLEAN / "facilities.geojson")
+junctions = gpd.read_file(CLEAN / "junctions.geojson")
 
 # 2. Center map on Karura Forest
 center = boundary.to_crs(epsg=32737).centroid.to_crs(epsg=4326).iloc[0]
@@ -130,9 +131,28 @@ add_poi_layer(gates, "Gates", "green", "sign-in")
 add_poi_layer(attractions, "Attractions", "orange", "star")
 add_poi_layer(facilities, "Facilities", "blue", "info-circle")
 
+# Trail Junction Signposts (clean small numbered badges)
+fg_junctions = folium.FeatureGroup(name="Junctions (Trail Posts)", show=True)
+for _, row in junctions.iterrows():
+    jno = str(row.get("junction_no", "")).strip() or str(row.get("name", "")).replace("Junction ", "")
+    html = make_popup_html(row, poi_fields, "Karura trail junction signpost")
+    html += "<br>" + walk_button(row.geometry.y, row.geometry.x)
+    icon_html = (
+        f'<div style="background:#6a1b9a;color:#fff;font-size:10px;font-weight:bold;'
+        f'min-width:22px;height:22px;line-height:22px;text-align:center;border-radius:50%;'
+        f'border:1.5px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,0.4);padding:0 3px;">{jno}</div>'
+    )
+    folium.Marker(
+        location=[row.geometry.y, row.geometry.x],
+        icon=folium.DivIcon(html=icon_html, icon_size=(24, 24), icon_anchor=(12, 12)),
+        popup=folium.Popup(html, max_width=260),
+        tooltip=str(row.get("name", f"Junction {jno}")),
+    ).add_to(fg_junctions)
+fg_junctions.add_to(m)
+
 # 6. Hidden Search Index + Search bar that AUTO-OPENS popup with "Walk here"
 searchable_parts = []
-for gdf, cat in [(gates, "Gate"), (attractions, "Attraction"), (facilities, "Facility")]:
+for gdf, cat in [(gates, "Gate"), (attractions, "Attraction"), (facilities, "Facility"), (junctions, "Trail Junction")]:
     if not gdf.empty and "name" in gdf.columns:
         named = gdf[gdf["name"].notna() & (gdf["name"].astype(str).str.strip() != "")].copy()
         named["category"] = cat
@@ -224,6 +244,19 @@ for gdf, cat in [(attractions, "Attraction"), (facilities, "Facility")]:
             if nm and nm not in seen_places:
                 seen_places.add(nm)
                 place_options.append({"name": nm, "cat": cat, "lat": round(row.geometry.y, 5), "lon": round(row.geometry.x, 5)})
+
+import re as _re
+def _jkey(val):
+    m = _re.match(r"^Junction (\d+)([a-zA-Z]?)$", str(val).strip())
+    return (int(m.group(1)), m.group(2).lower()) if m else (9999, str(val))
+
+if not junctions.empty and "name" in junctions.columns:
+    j_rows = sorted(junctions[junctions["name"].notna()].iterrows(), key=lambda r: _jkey(r[1]["name"]))
+    for _, row in j_rows:
+        nm = str(row["name"]).strip()
+        if nm and nm not in seen_places:
+            seen_places.add(nm)
+            place_options.append({"name": nm, "cat": "Trail Junction", "lat": round(row.geometry.y, 5), "lon": round(row.geometry.x, 5)})
 
 routing_widget = """
 <div id="route-panel" style="

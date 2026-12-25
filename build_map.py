@@ -768,5 +768,74 @@ window.addEventListener("load", function() {
 """
 m.get_root().html.add_child(folium.Element(mobile_polish_html))
 
+# === TRAIL SEARCH HIGHLIGHT ===
+# Build a compact dictionary of {trail_name: {"lines": [[[lat, lon], ...]], "km": total_km}}
+trail_lines_dict = {}
+if not trails.empty and "name" in trails.columns:
+    t_m = trails.to_crs(epsg=32737)
+    for idx, row in trails[trails["name"].notna()].iterrows():
+        tname = str(row["name"]).strip()
+        if not tname:
+            continue
+        geom = row.geometry
+        segs = list(geom.geoms) if geom.geom_type == "MultiLineString" else [geom]
+        entry = trail_lines_dict.setdefault(tname, {"lines": [], "km": 0.0})
+        entry["km"] += t_m.loc[idx].geometry.length / 1000.0
+        for seg in segs:
+            entry["lines"].append([[round(y, 5), round(x, 5)] for x, y in seg.coords])
+    for v in trail_lines_dict.values():
+        v["km"] = round(v["km"], 2)
+
+trail_hl_js = """
+<script>
+window.addEventListener("load", function() {
+    setTimeout(function() {
+        var TRAIL_LINES = __TRAIL_LINES_JSON__;
+        var mapObj = __MAP_NAME__;
+        var searchObj = __SEARCH_NAME__;
+        var activeTrailHL = null;
+
+        function clearTrailHL() {
+            if (activeTrailHL) {
+                mapObj.removeLayer(activeTrailHL);
+                activeTrailHL = null;
+            }
+        }
+
+        searchObj.on("search:locationfound", function(e) {
+            clearTrailHL();
+            var props = (e.layer && e.layer.feature && e.layer.feature.properties) || {};
+            if (props.category === "Trail" && TRAIL_LINES[props.name]) {
+                var info = TRAIL_LINES[props.name];
+                var layers = [];
+                var bounds = L.latLngBounds();
+                info.lines.forEach(function(coords) {
+                    layers.push(L.polyline(coords, { color: "#ffeb3b", weight: 10, opacity: 0.75 }));
+                    layers.push(L.polyline(coords, { color: "#e65100", weight: 4, opacity: 1.0 }));
+                    coords.forEach(function(pt) { bounds.extend(pt); });
+                });
+                activeTrailHL = L.layerGroup(layers).addTo(mapObj);
+                mapObj.fitBounds(bounds, { padding: [45, 45] });
+                L.popup({ maxWidth: 240 })
+                    .setLatLng(bounds.getCenter())
+                    .setContent("<b>" + props.name + "</b><br><i>Trail</i><br>Mapped length: <b>" + info.km.toFixed(2) + " km</b>")
+                    .openOn(mapObj);
+            }
+        });
+
+        mapObj.on("click", clearTrailHL);
+        searchObj.on("search:collapsed", clearTrailHL);
+    }, 450);
+});
+</script>
+"""
+trail_hl_js = (
+    trail_hl_js
+    .replace("__TRAIL_LINES_JSON__", json.dumps(trail_lines_dict, separators=(",", ":")))
+    .replace("__MAP_NAME__", m.get_name())
+    .replace("__SEARCH_NAME__", search_ctrl.get_name())
+)
+m.get_root().html.add_child(folium.Element(trail_hl_js))
+
 m.save("index.html")
 print("Rebuilt index.html with auto-popup 'Walk here' button!")

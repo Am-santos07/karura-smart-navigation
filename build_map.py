@@ -202,5 +202,259 @@ disclaimer = f"""
 """
 m.get_root().html.add_child(folium.Element(disclaimer))
 
+# === FASTEST TRAIL ROUTING PANEL ===
+routing_graph = json.loads((CLEAN / "routing_graph.json").read_text(encoding="utf-8"))
+
+# Build unique named options for the Start dropdown and Gates dropdown
+gate_options = []
+if not gates.empty and "name" in gates.columns:
+    seen_gates = set()
+    for _, row in gates[gates["name"].notna()].sort_values("name").iterrows():
+        nm = str(row["name"]).strip()
+        if nm and nm not in seen_gates:
+            seen_gates.add(nm)
+            gate_options.append({"name": nm, "lat": round(row.geometry.y, 5), "lon": round(row.geometry.x, 5)})
+
+place_options = []
+seen_places = set()
+for gdf, cat in [(attractions, "Attraction"), (facilities, "Facility")]:
+    if not gdf.empty and "name" in gdf.columns:
+        for _, row in gdf[gdf["name"].notna()].sort_values("name").iterrows():
+            nm = str(row["name"]).strip()
+            if nm and nm not in seen_places:
+                seen_places.add(nm)
+                place_options.append({"name": nm, "cat": cat, "lat": round(row.geometry.y, 5), "lon": round(row.geometry.x, 5)})
+
+routing_widget = """
+<div id="route-panel" style="
+    position: fixed; bottom: 32px; right: 12px; z-index: 9999;
+    background: rgba(255,255,255,0.96); padding: 10px 12px;
+    border-radius: 8px; font-family: sans-serif; font-size: 12px;
+    width: 245px; box-shadow: 0 2px 8px rgba(0,0,0,0.28);">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <b style="color:#1b5e20;font-size:13px;">Find Fastest Trail</b>
+        <button id="route-toggle-btn" type="button" style="border:none;background:none;cursor:pointer;font-size:14px;color:#555;" title="Minimize">?</button>
+    </div>
+    <div id="route-body">
+        <label style="display:block;font-weight:bold;margin-top:4px;">From</label>
+        <select id="route-start" style="width:100%;padding:4px;margin-top:2px;border:1px solid #ccc;border-radius:4px;">
+            <option value="__GPS__">My live GPS location</option>
+        </select>
+        <label style="display:block;font-weight:bold;margin-top:6px;">To Gate</label>
+        <select id="route-gate" style="width:100%;padding:4px;margin-top:2px;border:1px solid #ccc;border-radius:4px;">
+            <option value="__AUTO__">Nearest / Fastest Gate</option>
+        </select>
+        <div style="display:flex;gap:6px;margin-top:8px;">
+            <button id="route-go-btn" type="button" style="flex:1;padding:6px;background:#1b5e20;color:#fff;border:none;border-radius:4px;font-weight:bold;cursor:pointer;">Find Route</button>
+            <button id="route-clear-btn" type="button" style="padding:6px 10px;background:#eee;color:#333;border:1px solid #ccc;border-radius:4px;cursor:pointer;">Clear</button>
+        </div>
+        <div id="route-result" style="margin-top:7px;font-size:11.5px;line-height:1.4;color:#222;"></div>
+    </div>
+</div>
+
+<script>
+(function() {
+    var GRAPH = __GRAPH_JSON__;
+    var GATES = __GATES_JSON__;
+    var PLACES = __PLACES_JSON__;
+
+    var startSel = document.getElementById("route-start");
+    var gateSel = document.getElementById("route-gate");
+    var resultDiv = document.getElementById("route-result");
+    var toggleBtn = document.getElementById("route-toggle-btn");
+    var routeBody = document.getElementById("route-body");
+
+    PLACES.forEach(function(pl, idx) {
+        var opt = document.createElement("option");
+        opt.value = String(idx);
+        opt.textContent = pl.name;
+        startSel.appendChild(opt);
+    });
+
+    GATES.forEach(function(gt, idx) {
+        var opt = document.createElement("option");
+        opt.value = String(idx);
+        opt.textContent = gt.name;
+        gateSel.appendChild(opt);
+    });
+
+    toggleBtn.addEventListener("click", function() {
+        if (routeBody.style.display === "none") {
+            routeBody.style.display = "block";
+            toggleBtn.textContent = "?";
+        } else {
+            routeBody.style.display = "none";
+            toggleBtn.textContent = "+";
+        }
+    });
+
+    function haversineM(lat1, lon1, lat2, lon2) {
+        var R = 6371000;
+        var toRad = Math.PI / 180;
+        var dLat = (lat2 - lat1) * toRad;
+        var dLon = (lon2 - lon1) * toRad;
+        var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                Math.cos(lat1 * toRad) * Math.cos(lat2 * toRad) *
+                Math.sin(dLon / 2) * Math.sin(dLon / 2);
+        return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function nearestNode(lat, lon) {
+        var bestIdx = 0;
+        var bestDist = Infinity;
+        for (var i = 0; i < GRAPH.nodes.length; i++) {
+            var nd = GRAPH.nodes[i];
+            var d = haversineM(lat, lon, nd[0], nd[1]);
+            if (d < bestDist) {
+                bestDist = d;
+                bestIdx = i;
+            }
+        }
+        return { id: bestIdx, distM: bestDist };
+    }
+
+    // Dijkstra shortest-time algorithm
+    function dijkstra(startId, endId) {
+        var n = GRAPH.nodes.length;
+        var distT = new Float64Array(n).fill(Infinity);
+        var distM = new Float64Array(n).fill(Infinity);
+        var prev = new Int32Array(n).fill(-1);
+        var visited = new Uint8Array(n);
+        distT[startId] = 0;
+        distM[startId] = 0;
+
+        for (var step = 0; step < n; step++) {
+            var u = -1;
+            var best = Infinity;
+            for (var i = 0; i < n; i++) {
+                if (!visited[i] && distT[i] < best) {
+                    best = distT[i];
+                    u = i;
+                }
+            }
+            if (u === -1 || u === endId) break;
+            visited[u] = 1;
+            var edges = GRAPH.adj[String(u)] || [];
+            for (var e = 0; e < edges.length; e++) {
+                var v = edges[e][0];
+                var lenM = edges[e][1];
+                var tMin = edges[e][2];
+                var alt = distT[u] + tMin;
+                if (alt < distT[v]) {
+                    distT[v] = alt;
+                    distM[v] = distM[u] + lenM;
+                    prev[v] = u;
+                }
+            }
+        }
+
+        if (distT[endId] === Infinity) return null;
+        var path = [];
+        var cur = endId;
+        while (cur !== -1) {
+            path.push(GRAPH.nodes[cur]);
+            cur = prev[cur];
+        }
+        path.reverse();
+        return { path: path, distM: distM[endId], timeMin: distT[endId] };
+    }
+
+    var routeLayer = null;
+    function clearRoute() {
+        var mapObj = __MAP_NAME__;
+        if (routeLayer) {
+            mapObj.removeLayer(routeLayer);
+            routeLayer = null;
+        }
+        resultDiv.innerHTML = "";
+    }
+
+    function runRouting(startLat, startLon, startLabel) {
+        var mapObj = __MAP_NAME__;
+        clearRoute();
+        var s = nearestNode(startLat, startLon);
+
+        var candidates = gateSel.value === "__AUTO__"
+            ? GATES
+            : [GATES[parseInt(gateSel.value, 10)]];
+
+        var bestRes = null;
+        var bestGate = null;
+        var bestEndSnap = 0;
+
+        for (var i = 0; i < candidates.length; i++) {
+            var gt = candidates[i];
+            var e = nearestNode(gt.lat, gt.lon);
+            var res = dijkstra(s.id, e.id);
+            if (res && (!bestRes || res.timeMin < bestRes.timeMin)) {
+                bestRes = res;
+                bestGate = gt;
+                bestEndSnap = e.distM;
+            }
+        }
+
+        if (!bestRes) {
+            resultDiv.innerHTML = '<span style="color:#c62828;">No connected trail found.</span>';
+            return;
+        }
+
+        routeLayer = L.layerGroup([
+            L.polyline(bestRes.path, { color: "#00e5ff", weight: 9, opacity: 0.7 }),
+            L.polyline(bestRes.path, { color: "#1565c0", weight: 4, opacity: 1.0 }),
+            L.circleMarker([startLat, startLon], { radius: 6, color: "#fff", fillColor: "#2e7d32", fillOpacity: 1, weight: 2 }),
+            L.circleMarker([bestGate.lat, bestGate.lon], { radius: 7, color: "#fff", fillColor: "#d32f2f", fillOpacity: 1, weight: 2 }),
+        ]).addTo(mapObj);
+
+        mapObj.fitBounds(L.polyline(bestRes.path).getBounds(), { padding: [50, 50] });
+
+        var warn = "";
+        if (s.distM > 80 || bestEndSnap > 80) {
+            warn = '<br><span style="color:#e65100;">Note: start/gate is ' +
+                Math.round(Math.max(s.distM, bestEndSnap)) + ' m off mapped trails.</span>';
+        }
+
+        resultDiv.innerHTML =
+            '<b>' + startLabel + ' ? ' + bestGate.name + '</b><br>' +
+            'Distance: <b>' + (bestRes.distM / 1000).toFixed(2) + ' km</b><br>' +
+            'Est. walking time: <b>~' + bestRes.timeMin.toFixed(1) + ' min</b>' +
+            warn;
+    }
+
+    document.getElementById("route-go-btn").addEventListener("click", function() {
+        if (startSel.value === "__GPS__") {
+            if (!navigator.geolocation) {
+                resultDiv.innerHTML = '<span style="color:#c62828;">GPS not supported in this browser.</span>';
+                return;
+            }
+            resultDiv.innerHTML = "Getting your GPS location...";
+            navigator.geolocation.getCurrentPosition(
+                function(pos) {
+                    runRouting(pos.coords.latitude, pos.coords.longitude, "Your GPS");
+                },
+                function() {
+                    resultDiv.innerHTML = '<span style="color:#c62828;">GPS denied or unavailable. Pick a place from the list instead.</span>';
+                },
+                { enableHighAccuracy: true, timeout: 10000 }
+            );
+        } else {
+            var pl = PLACES[parseInt(startSel.value, 10)];
+            runRouting(pl.lat, pl.lon, pl.name);
+        }
+    });
+
+    document.getElementById("route-clear-btn").addEventListener("click", clearRoute);
+})();
+</script>
+"""
+
+routing_widget = (
+    routing_widget
+    .replace("__GRAPH_JSON__", json.dumps(routing_graph, separators=(",", ":")))
+    .replace("__GATES_JSON__", json.dumps(gate_options, separators=(",", ":")))
+    .replace("__PLACES_JSON__", json.dumps(place_options, separators=(",", ":")))
+    .replace("__MAP_NAME__", m.get_name())
+)
+m.get_root().html.add_child(folium.Element(routing_widget))
+
 m.save("index.html")
 print("Rebuilt index.html with auto-popup 'Walk here' button!")

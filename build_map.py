@@ -805,7 +805,9 @@ window.addEventListener("load", function() {
         searchObj.on("search:locationfound", function(e) {
             clearTrailHL();
             var props = (e.layer && e.layer.feature && e.layer.feature.properties) || {};
-            if (props.category === "Trail" && TRAIL_LINES[props.name]) {
+            var foundName = (props.name || e.text || "").trim();
+            if (TRAIL_LINES[foundName]) {
+                props.name = foundName;
                 var info = TRAIL_LINES[props.name];
                 var layers = [];
                 var bounds = L.latLngBounds();

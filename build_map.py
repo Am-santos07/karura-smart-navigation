@@ -647,5 +647,116 @@ window.addEventListener("load", function() {
 </script>
 """))
 
+# === MOBILE RESPONSIVE POLISH ===
+mobile_polish_html = """
+<style>
+  /* Desktop + Mobile: keep touch panning & pinch zoom smooth */
+  html, body, .folium-map {
+    touch-action: manipulation;
+  }
+
+  /* Make Walk here buttons comfortable to tap everywhere */
+  .leaflet-popup-content a[href*="google.com/maps/dir"] {
+    min-height: 36px;
+    line-height: 24px;
+    padding: 6px 14px !important;
+    font-size: 13px !important;
+  }
+
+  /* Mobile-only automatic layout (< 680px wide) */
+  @media (max-width: 680px) {
+    /* 40-44px thumb-friendly map buttons */
+    .leaflet-control-zoom a,
+    .leaflet-control-locate a,
+    .leaflet-control-layers-toggle,
+    .leaflet-control-search .search-button {
+      width: 40px !important;
+      height: 40px !important;
+      line-height: 40px !important;
+      font-size: 18px !important;
+    }
+
+    /* Prevent iOS/Android from auto-zooming page when tapping inputs */
+    .leaflet-control-search .search-input,
+    #route-start,
+    #route-gate {
+      font-size: 16px !important;
+      min-height: 40px !important;
+    }
+
+    .leaflet-control-search .search-input {
+      max-width: calc(100vw - 125px) !important;
+      height: 40px !important;
+      padding: 0 10px !important;
+    }
+
+    /* Bigger tap targets inside Find Fastest Trail */
+    #route-toggle-btn {
+      width: 34px !important;
+      height: 34px !important;
+      font-size: 18px !important;
+    }
+    #route-go-btn,
+    #route-clear-btn {
+      min-height: 42px !important;
+      font-size: 14px !important;
+    }
+
+    /* Clean bottom sheet width on phones */
+    #route-panel {
+      right: 8px !important;
+      left: 8px !important;
+      width: auto !important;
+      bottom: 36px !important;
+    }
+
+    /* Mobile safety info toggle button (replaces hidden box) */
+    #mobile-info-btn {
+      display: flex !important;
+    }
+  }
+
+  #mobile-info-btn {
+    display: none;
+    position: fixed;
+    bottom: 36px;
+    left: 10px;
+    z-index: 9998;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1.5px solid #1b5e20;
+    background: rgba(255,255,255,0.95);
+    color: #1b5e20;
+    font-weight: bold;
+    font-size: 16px;
+    font-family: serif;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 1px 5px rgba(0,0,0,0.3);
+    cursor: pointer;
+  }
+</style>
+
+<button id="mobile-info-btn" type="button" title="Map &amp; GPS Safety Info">i</button>
+
+<script>
+window.addEventListener("load", function() {
+  var infoBtn = document.getElementById("mobile-info-btn");
+  if (infoBtn) {
+    infoBtn.addEventListener("click", function() {
+      alert(
+        "Karura Smart Navigation (independent)\n\n" +
+        "Data from ? OpenStreetMap contributors (unconfirmed until field-checked).\n\n" +
+        "GPS accuracy may be weak under tree cover. Use the numbered trail junction posts if unsure. " +
+        "This map does not replace rangers or emergency help."
+      );
+    });
+  }
+});
+</script>
+"""
+m.get_root().html.add_child(folium.Element(mobile_polish_html))
+
 m.save("index.html")
 print("Rebuilt index.html with auto-popup 'Walk here' button!")

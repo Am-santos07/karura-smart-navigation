@@ -213,7 +213,18 @@ for gdf, cat in [(gates, "Gate"), (attractions, "Attraction"), (facilities, "Fac
 
 # Add named trails (one midpoint per unique trail name) to Search Index
 if not trails.empty and "name" in trails.columns:
-    t_named = trails[trails["name"].notna() & (trails["name"].astype(str).str.strip() != "")].copy()
+    NON_TRAIL_ROADS = {
+    "balozi drive", "coffee garden drive", "icraf road", "jacaranda brook",
+    "limuru road", "old kiambu road", "peponi gardens", "pipeline estate road",
+    "ridgeways springs", "soweto road", "tara road", "thigiri close",
+    "thigiri gardens", "thigiri grove", "thigiri lane", "thika road",
+    "unmarked road", "whispers avenue",
+}
+t_named = trails[
+    trails["name"].notna()
+    & (trails["name"].astype(str).str.strip() != "")
+    & (~trails["name"].astype(str).str.strip().str.lower().isin(NON_TRAIL_ROADS))
+].copy()
     t_named = t_named.drop_duplicates(subset=["name"])
     t_named_m = t_named.to_crs(epsg=32737)
     t_named["geometry"] = t_named_m.geometry.interpolate(0.5, normalized=True).to_crs(epsg=4326)
@@ -773,7 +784,7 @@ m.get_root().html.add_child(folium.Element(mobile_polish_html))
 trail_lines_dict = {}
 if not trails.empty and "name" in trails.columns:
     t_m = trails.to_crs(epsg=32737)
-    for idx, row in trails[trails["name"].notna()].iterrows():
+    for idx, row in trails[trails["name"].notna() & (~trails["name"].astype(str).str.strip().str.lower().isin(NON_TRAIL_ROADS))].iterrows():
         tname = str(row["name"]).strip()
         if not tname:
             continue

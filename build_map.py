@@ -130,7 +130,58 @@ def add_poi_layer(gdf, layer_name, color, icon_name):
 
 fg_gates = add_poi_layer(gates, "Gates", "green", "sign-in")
 fg_attractions = add_poi_layer(attractions, "Attractions", "orange", "star")
-fg_facilities = add_poi_layer(facilities, "Facilities", "blue", "info-circle")
+# Facilities with specific small icons instead of a shared "i"
+def facility_badge(row):
+    amenity = str(row.get("amenity", "")).strip().lower()
+    leisure = str(row.get("leisure", "")).strip().lower()
+
+    if amenity == "toilets":
+        bg, inner = "#00838f", "WC"
+    elif amenity == "parking":
+        bg, inner = "#1565c0", "P"
+    elif amenity in ("cafe", "restaurant"):
+        bg, inner = "#d84315", '<i class="fa fa-cutlery"></i>'
+    elif leisure in ("picnic_site", "picnic_table"):
+        bg, inner = "#2e7d32", '<i class="fa fa-tree"></i>'
+    elif amenity == "drinking_water":
+        bg, inner = "#0288d1", '<i class="fa fa-tint"></i>'
+    elif amenity == "shelter":
+        bg, inner = "#6d4c41", '<i class="fa fa-home"></i>'
+    elif amenity == "bench":
+        return (
+            '<div style="background:#78909c;width:10px;height:10px;'
+            'border-radius:50%;border:1.5px solid #fff;'
+            'box-shadow:0 1px 2px rgba(0,0,0,0.35);"></div>',
+            (12, 12),
+            (6, 6),
+        )
+    else:
+        bg, inner = "#455a64", '<i class="fa fa-info"></i>'
+
+    html = (
+        f'<div style="background:{bg};color:#fff;font-size:9px;font-weight:bold;'
+        f'width:22px;height:22px;line-height:20px;text-align:center;border-radius:50%;'
+        f'border:1.5px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,0.4);">{inner}</div>'
+    )
+    return html, (22, 22), (11, 11)
+
+fg_facilities = folium.FeatureGroup(name="Facilities", show=True)
+for _, row in facilities.iterrows():
+    html = make_popup_html(row, poi_fields, "Unconfirmed OSM facility")
+    html += "<br>" + walk_button(row.geometry.y, row.geometry.x)
+    icon_html, isize, ianchor = facility_badge(row)
+    tip = (
+        str(row["name"])
+        if "name" in row and pd.notna(row["name"])
+        else str(row.get("amenity") or row.get("leisure") or "Facility").replace("_", " ").title()
+    )
+    folium.Marker(
+        location=[row.geometry.y, row.geometry.x],
+        icon=folium.DivIcon(html=icon_html, icon_size=isize, icon_anchor=ianchor),
+        popup=folium.Popup(html, max_width=260),
+        tooltip=tip,
+    ).add_to(fg_facilities)
+fg_facilities.add_to(m)
 
 # Trail Junction Signposts (clean small numbered badges)
 fg_junctions = folium.FeatureGroup(name="Junctions (Trail Posts)", show=True)
@@ -207,14 +258,14 @@ if searchable_parts:
 
 # 7. Live GPS + Layer toggle
 LocateControl(auto_start=False, flyTo=True, strings={"title": "Show my location"}).add_to(m)
-folium.LayerControl(collapsed=False).add_to(m)
+folium.LayerControl(collapsed=True).add_to(m)
 
 # 8. Disclaimer & data date badge
 disclaimer = f"""
 <div style="
-    position: fixed; bottom: 12px; left: 12px; z-index: 9999;
+    position: fixed; bottom: 28px; left: 10px; z-index: 9997;
     background: rgba(255,255,255,0.94); padding: 7px 11px;
-    border-radius: 6px; font-size: 11px; max-width: 290px;
+    border-radius: 6px; font-size: 10px; max-width: min(265px, 52vw);
     box-shadow: 0 1px 4px rgba(0,0,0,0.25); font-family: sans-serif; line-height: 1.35;">
     <b>Karura Smart Navigation</b> (independent)<br>
     Data extracted: {checked_date} from © OpenStreetMap contributors (unconfirmed until field-checked).<br>
@@ -261,10 +312,10 @@ if not junctions.empty and "name" in junctions.columns:
 
 routing_widget = """
 <div id="route-panel" style="
-    position: fixed; bottom: 32px; right: 12px; z-index: 9999;
+    position: fixed; bottom: 34px; right: 10px; z-index: 9999;
     background: rgba(255,255,255,0.96); padding: 10px 12px;
     border-radius: 8px; font-family: sans-serif; font-size: 12px;
-    width: 245px; box-shadow: 0 2px 8px rgba(0,0,0,0.28);">
+    width: min(240px, calc(100vw - 24px)); box-shadow: 0 2px 8px rgba(0,0,0,0.28);">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
         <b style="color:#1b5e20;font-size:13px;">Find Fastest Trail</b>
         <button id="route-toggle-btn" type="button" style="border:none;background:none;cursor:pointer;font-size:14px;color:#555;" title="Minimize">&minus;</button>
@@ -550,6 +601,51 @@ window.addEventListener("load", function() {{
 </script>
 """
 m.get_root().html.add_child(folium.Element(zoom_declutter_js))
+
+
+# Fit opening view tightly to the Karura Forest boundary
+minx, miny, maxx, maxy = boundary.total_bounds
+m.fit_bounds([[miny, minx], [maxy, maxx]], padding=(20, 20))
+
+m.get_root().html.add_child(folium.Element("""
+<style>
+  .leaflet-control-search .search-input {
+    max-width: min(220px, 52vw) !important;
+  }
+  .leaflet-control-scale {
+    margin-bottom: 4px !important;
+    margin-left: 10px !important;
+  }
+  @media (max-width: 680px) {
+    #zoom-hint {
+      top: auto !important;
+      bottom: 8px !important;
+      left: 50% !important;
+      font-size: 10px !important;
+      white-space: nowrap !important;
+    }
+    #route-panel {
+      bottom: 38px !important;
+      right: 8px !important;
+    }
+    div[style*="bottom: 28px; left: 10px"] {
+      display: none !important;
+    }
+  }
+</style>
+<script>
+window.addEventListener("load", function() {
+  if (window.innerWidth < 680) {
+    var body = document.getElementById("route-body");
+    var btn = document.getElementById("route-toggle-btn");
+    if (body && btn) {
+      body.style.display = "none";
+      btn.textContent = "+";
+    }
+  }
+});
+</script>
+"""))
 
 m.save("index.html")
 print("Rebuilt index.html with auto-popup 'Walk here' button!")
